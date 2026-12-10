@@ -8,11 +8,12 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2024--11--05%20Streamable%20HTTP-10B981)](https://space-journey-engine.spacelab-mcp.workers.dev/mcp)
 [![Space Journey MCP connector](https://glama.ai/mcp/connectors/dev.workers.spacelab-mcp.space-journey-engine/space-journey/badges/score.svg)](https://glama.ai/mcp/connectors/dev.workers.spacelab-mcp.space-journey-engine/space-journey)
 [![spacelabdevteam-hub/space-journey-mcp-engine MCP server](https://glama.ai/mcp/servers/spacelabdevteam-hub/space-journey-mcp-engine/badges/score.svg)](https://glama.ai/mcp/servers/spacelabdevteam-hub/space-journey-mcp-engine)
+[![Wikidata Entity](https://img.shields.io/badge/Wikidata-Q141455396-006699)](https://www.wikidata.org/wiki/Q141455396)
 [![M8ven Trust Score](https://m8ven.ai/badge/mcp/spacelabdevteam-hub/space-journey-mcp-engine)](https://m8ven.ai/mcp/spacelabdevteam-hub/space-journey-mcp-engine)
 [![License: MIT + CC-BY-4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-E8C57D)](./LICENSE)
 
 > **The Open Standard & Model Context Protocol (MCP) Server for Acoustic Urban Health, Contemplative Travel, and Low-Density Cultural Routing.**  
-> *Aligned with World Health Organization (WHO) Environmental Noise Guidelines (WHO Lden < 53 dB).*
+> *Aligned with World Health Organization (WHO) Environmental Noise Guidelines (WHO Lden < 53 dB) · Grounded on [Wikidata (`Q141455396`)](https://www.wikidata.org/wiki/Q141455396).*
 
 <div align="center">
   <br />
@@ -139,15 +140,20 @@ This related product release is separate from the SIS and spatial-routing resear
 
 ---
 
-## 📚 Open Datasets & Academic Citation
+## 📚 Open Datasets, Entity Grounding & Academic Citation
 
-Explore our city-level Parquet datasets and interactive explorers on Hugging Face:
-- 🤗 **Organization:** [huggingface.co/spacejourney](https://huggingface.co/spacejourney)
+Explore our city-level Parquet datasets, machine-readable manifests, and interactive explorers:
+- 🤗 **Hugging Face Organization:** [huggingface.co/spacejourney](https://huggingface.co/spacejourney)
+  - [`spacejourney/global-sensory-impact-benchmark`](https://huggingface.co/datasets/spacejourney/global-sensory-impact-benchmark) (94 sanctuaries · 6 capitals)
   - [`spacejourney/rome-sensory-impact-dataset`](https://huggingface.co/datasets/spacejourney/rome-sensory-impact-dataset)
   - [`spacejourney/paris-sensory-impact-dataset`](https://huggingface.co/datasets/spacejourney/paris-sensory-impact-dataset)
+  - [`spacejourney/london-sensory-impact-dataset`](https://huggingface.co/datasets/spacejourney/london-sensory-impact-dataset) (SIS v1.1)
   - [`spacejourney/cdmx-sensory-impact-dataset`](https://huggingface.co/datasets/spacejourney/cdmx-sensory-impact-dataset)
+  - [`spacejourney/new-york-sensory-impact-dataset`](https://huggingface.co/datasets/spacejourney/new-york-sensory-impact-dataset) (SIS v1.1)
   - Interactive Space: [`spacejourney/sensory-impact-explorer`](https://huggingface.co/spaces/spacejourney/sensory-impact-explorer)
-- 🎮 **WebGL Playable Prototype:** [The Sensory Atlas: Roma](https://github.com/spacelabdevteam-hub/the-sensory-atlas-prototype) ([Live Demo](https://spacejourney.app/play/roma-atlas/))
+- 🤖 **Machine-Readable AI Manifest (`llms.txt`):** [https://spacejourney.app/llms.txt](https://spacejourney.app/llms.txt)
+- 🌐 **Knowledge Graph (Wikidata):** [https://www.wikidata.org/wiki/Q141455396](https://www.wikidata.org/wiki/Q141455396)
+- 🎮 **WebGL Playable Prototype:** [The Sensory Atlas](https://github.com/spacelabdevteam-hub/the-sensory-atlas-prototype) ([Live Demo](https://spacejourney.app/play/roma-atlas/))
 - 🎨 **Solarpunk UX Case Study:** [Behance Showcase](https://www.behance.net/gallery/255668901/Space-Journey-Solarpunk-UX-Itinerary-Planner)
 
 ### BibTeX Citation
