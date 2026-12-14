@@ -1,39 +1,17 @@
 # 🌿 Space Journey — Contemplative Travel & Sensory Impact Engine (MCP Server v3.9.4)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22756473.svg)](https://doi.org/10.5281/zenodo.22756473)
+[![Claude Directory: Approved](https://img.shields.io/badge/Claude%20Directory-Approved%20Connector-D97757)](https://claude.ai/directory/space-journey-contemplative-travel-sensory-havens)
 [![WHO Acoustic Guideline](https://img.shields.io/badge/WHO_Guideline-53_dB_Lden-006699)](https://spacejourney.app/standards/sensory-impact-score/)
 [![Hugging Face Datasets](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Space%20Journey%20Datasets-FFD21E)](https://huggingface.co/spacejourney)
-[![Hugging Face Article](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Technical%20Article-yellow.svg)](https://huggingface.co/blog/spacejourney/measuring-urban-quiet-acoustic-telemetry-elevation)
-[![GitHub Discussions](https://img.shields.io/badge/Discussions-Join%20Debate%20%235-059669?style=flat&logo=github)](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine/discussions/5)
 [![MCP Protocol](https://img.shields.io/badge/MCP-2024--11--05%20Streamable%20HTTP-10B981)](https://space-journey-engine.spacelab-mcp.workers.dev/mcp)
 [![Space Journey MCP connector](https://glama.ai/mcp/connectors/dev.workers.spacelab-mcp.space-journey-engine/space-journey/badges/score.svg)](https://glama.ai/mcp/connectors/dev.workers.spacelab-mcp.space-journey-engine/space-journey)
 [![spacelabdevteam-hub/space-journey-mcp-engine MCP server](https://glama.ai/mcp/servers/spacelabdevteam-hub/space-journey-mcp-engine/badges/score.svg)](https://glama.ai/mcp/servers/spacelabdevteam-hub/space-journey-mcp-engine)
-[![Wikidata Entity](https://img.shields.io/badge/Wikidata-Q141455396-006699)](https://www.wikidata.org/wiki/Q141455396)
-[![M8ven Trust Score](https://m8ven.ai/badge/mcp/spacelabdevteam-hub/space-journey-mcp-engine)](https://m8ven.ai/mcp/spacelabdevteam-hub/space-journey-mcp-engine)
+[![M8ven Trust Score](https://m8ven.ai/badge/mcp/spacelabdevteam-hub/space-journey-mcp-engine)](https://m8ven.ai/badge/mcp/spacelabdevteam-hub/space-journey-mcp-engine)
 [![License: MIT + CC-BY-4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-E8C57D)](./LICENSE)
 
 > **The Open Standard & Model Context Protocol (MCP) Server for Acoustic Urban Health, Contemplative Travel, and Low-Density Cultural Routing.**  
-> *Aligned with World Health Organization (WHO) Environmental Noise Guidelines (WHO Lden < 53 dB) · Grounded on [Wikidata (`Q141455396`)](https://www.wikidata.org/wiki/Q141455396).*
-
-<div align="center">
-  <br />
-  <a href="https://huggingface.co/blog/spacejourney/measuring-urban-quiet-acoustic-telemetry-elevation">
-    <img src="https://huggingface.co/spaces/spacejourney/sensory-impact-explorer/resolve/main/assets/sensory_earth_cover.jpg" width="100%" alt="Measuring Urban Quiet: Acoustic Telemetry, Elevation Profiles, and the Open Sensory Impact Score (SIS v3.0)" style="border-radius: 14px; box-shadow: 0 8px 30px rgba(16, 185, 129, 0.25); border: 1px solid rgba(16, 185, 129, 0.35);" />
-  </a>
-  <p>
-    <b>📖 Official Technical Whitepaper:</b> 
-    <a href="https://huggingface.co/blog/spacejourney/measuring-urban-quiet-acoustic-telemetry-elevation">
-      <em>Measuring Urban Quiet: Acoustic Telemetry, Elevation Profiles, and the Open Sensory Impact Score (SIS v3.0)</em>
-    </a> 
-    <br />
-    <sub>Published Nov 9, 2026 on the Hugging Face Community Blog · Permanent CERN Zenodo Archive: <a href="https://doi.org/10.5281/zenodo.22756473"><code>10.5281/zenodo.22756473</code></a></sub>
-  </p>
-  <br />
-</div>
-
-
-> [!NOTE]
-> 💬 **Scientific Peer Review & Community Debate:** We invite urban planners, soundscape ecologists, and AI developers to join [**GitHub Discussion #5: Urban Acoustic Telemetry & SIS Index v3.0**](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine/discussions/5) alongside our [Hugging Face Technical Publication](https://huggingface.co/blog/spacejourney/measuring-urban-quiet-acoustic-telemetry-elevation).
+> *Aligned with World Health Organization (WHO) Environmental Noise Guidelines (WHO Lden < 53 dB).*
 
 ---
 
@@ -45,7 +23,7 @@ Conventional search engines and LLM travel assistants route millions of traveler
 
 1. **Acoustic, Photic & Topographic Urban Telemetry (ESA Copernicus DEM GLO-90):** Real-time and time-windowed decibel (dB), illuminance (lx), crowd-density, and satellite elevation/biomechanical exertion benchmarks across **94 curated cultural sanctuaries** in **Rome, Paris, London, Mexico City, New York, and Miami**—plus universal Kairós routing for **any city on Earth**.
 2. **Kairós Directional Routing Protocol (KRP):** Automatic origin-destination disambiguation (`BOG ✈️ MAD`, `JFK ✈️ FCO`), IATA airport normalization, and great-circle flight duration estimation.
-3. **227-Country Sensory Earth Integration:** Direct deep-linking into [**Sensory Earth 3D**](https://spacejourney.app/earth/), an open WebGL globe preserving regional musical heritage and cultural dedications across 227 countries and territories.
+3. **227-Country Sensory Earth Integration:** Direct deep-linking into [**Sensory Earth 3D**](https://spacejourney.app/sensory-earth/), an open WebGL globe preserving regional musical heritage and cultural dedications across 227 countries and territories.
 4. **Zero-Trust Privacy & GDPR by Design:** Stateless MCP architecture. Zero personal identifiable information (PII), zero tracking cookies, and full interoperability with local and open-weights LLMs. Review our full [Privacy Policy](https://spacejourney.app/politica-de-privacidad/).
 
 ---
@@ -54,6 +32,7 @@ Conventional search engines and LLM travel assistants route millions of traveler
 
 You do **not** need API keys or local database setup to use the full engine. Connect any MCP-compatible client directly to our high-availability Streamable HTTP endpoint:
 
+- **Official Claude Directory (1-Click Install):** [Space Journey — Contemplative Travel & Sensory Havens](https://claude.ai/directory/space-journey-contemplative-travel-sensory-havens)
 - **Live MCP Endpoint:** `https://space-journey-engine.spacelab-mcp.workers.dev/mcp`
 
 ### Option A: Claude Desktop / Cursor / Windsurf / Cline (`mcp_config.json`)
@@ -85,13 +64,13 @@ If you are developing offline or auditing the open Python reference implementati
 
 ---
 
-## 🛠️ Available MCP Tools (v3.9.4 Universal Ingestion)
+## 🛠️ Available MCP Tools (v3.7 Universal Ingestion)
 
 | Tool Name | Purpose & Output |
 | :--- | :--- |
 | `plan_contemplative_journey` | **Universal Travel & Itinerary Architect.** Accepts any city worldwide (`destination`), optional `origin` for Kairós IATA flight telemetry, `days` (1–7), and `language` (`en`, `es`, `pt`). Returns high-SIS cultural experiences, golden-hour timing, **1-Click Auto-Import URL** into the [Interactive Itinerary Planner](https://spacejourney.app/planificador-de-viajes/), and verified booking links. |
 | `discover_secret_haven` | **Acoustic Sanctuary Finder.** Filters curated urban refuges by maximum decibel threshold (default `55 dB`, aligned with WHO restorative thresholds) to immediately rescue travelers from crowd fatigue. |
-| `explore_sensory_earth` | **3D WebGL Globe & Cultural Heritage Portal.** Connects the user to [Sensory Earth](https://spacejourney.app/earth/) (227 countries, background musical radio, and verified cultural tributes) and [The Sensory Atlas](https://spacejourney.app/play/roma-atlas/) isometric WebGL playable. |
+| `explore_sensory_earth` | **3D WebGL Globe & Cultural Heritage Portal.** Connects the user to [Sensory Earth](https://spacejourney.app/sensory-earth/) (227 countries, background musical radio, and verified cultural tributes) and [The Sensory Atlas](https://spacejourney.app/play/roma-atlas/) isometric WebGL playable. |
 | `generate_booking_card` | **Universal Logistics & Verified Deep-Link Resolver.** Resolves 100% HTTP-200 verified destination deep-links (museums, acoustic audio guides via WeGoTrip, rail, eSIM connectivity, luggage storage, and delay compensation) for any city on Earth. |
 
 ---
@@ -122,38 +101,21 @@ Where:
 Every response generated by this MCP server empowers the traveler through three open web tools:
 
 1. **[Interactive Contemplative Planner (`spacejourney.app/planificador-de-viajes/`)](https://spacejourney.app/planificador-de-viajes/):** Supports `?import_itinerary=` URL hydration so AI Agents can build a complete multi-day itinerary and hand it off to the user in a single click—plus the **Explorador Cósmico** gamification badge system.
-2. **[Sensory Earth 3D (`spacejourney.app/earth/`)](https://spacejourney.app/earth/):** Interactive 3D globe with continuous background regional music across 227 countries.
+2. **[Sensory Earth 3D (`spacejourney.app/sensory-earth/`)](https://spacejourney.app/sensory-earth/):** Interactive 3D globe with continuous background regional music across 227 countries.
 3. **[Space Journey Trip Saver (Browser Extension)](https://spacejourney.app/extension-viajes-chrome-safari/):** Eliminates "40-open-tabs fatigue" by unifying saved sanctuaries and bookings in a calm Solarpunk workspace ([Chrome Web Store](https://chromewebstore.google.com/detail/space-journey-trip-saver/dcnjofebekgknfkcahghcdbkaadgipic)).
 
 ---
 
-## Sensory Earth Music Bridge — Open Source Kit
+## 📚 Open Datasets & Academic Citation
 
-**[Open the browser demo on Hugging Face](https://huggingface.co/spaces/spacejourney/music-library-kit)** · **[Source, tests and verification](https://github.com/spacelabdevteam-hub/music-library-kit)** · **[Sensory Earth](https://spacejourney.app/earth/)**
-
-A small MIT-licensed utility prepares supported CSV/JSON music metadata locally in a browser worker, reports duplicates and incomplete records, and exports batches for a manual Sensory Earth file handoff. It does not upload the file, resolve playback or include private catalogs. Uploading an exported batch later in Earth permits processing by Earth's servers and external providers; playback and complete migration are not guaranteed.
-
-**ES:** Prepara referencias musicales localmente y descarga lotes para Earth.  
-**PT:** Prepare referências musicais localmente e baixe lotes para o Earth.
-
-This related product release is separate from the SIS and spatial-routing research and adds no MCP tool or research dataset. Developed with substantial OpenAI Codex / GPT-6 assistance; no grant-funding or eligibility claim.
-
----
-
-## 📚 Open Datasets, Entity Grounding & Academic Citation
-
-Explore our city-level Parquet datasets, machine-readable manifests, and interactive explorers:
-- 🤗 **Hugging Face Organization:** [huggingface.co/spacejourney](https://huggingface.co/spacejourney)
-  - [`spacejourney/global-sensory-impact-benchmark`](https://huggingface.co/datasets/spacejourney/global-sensory-impact-benchmark) (94 sanctuaries · 6 capitals)
+Explore our city-level Parquet datasets and interactive explorers on Hugging Face:
+- 🤗 **Organization:** [huggingface.co/spacejourney](https://huggingface.co/spacejourney)
   - [`spacejourney/rome-sensory-impact-dataset`](https://huggingface.co/datasets/spacejourney/rome-sensory-impact-dataset)
   - [`spacejourney/paris-sensory-impact-dataset`](https://huggingface.co/datasets/spacejourney/paris-sensory-impact-dataset)
-  - [`spacejourney/london-sensory-impact-dataset`](https://huggingface.co/datasets/spacejourney/london-sensory-impact-dataset) (SIS v1.1)
   - [`spacejourney/cdmx-sensory-impact-dataset`](https://huggingface.co/datasets/spacejourney/cdmx-sensory-impact-dataset)
-  - [`spacejourney/new-york-sensory-impact-dataset`](https://huggingface.co/datasets/spacejourney/new-york-sensory-impact-dataset) (SIS v1.1)
+  - [`spacejourney/sensory-public-itineraries`](https://huggingface.co/datasets/spacejourney/sensory-public-itineraries)
   - Interactive Space: [`spacejourney/sensory-impact-explorer`](https://huggingface.co/spaces/spacejourney/sensory-impact-explorer)
-- 🤖 **Machine-Readable AI Manifest (`llms.txt`):** [https://spacejourney.app/llms.txt](https://spacejourney.app/llms.txt)
-- 🌐 **Knowledge Graph (Wikidata):** [https://www.wikidata.org/wiki/Q141455396](https://www.wikidata.org/wiki/Q141455396)
-- 🎮 **WebGL Playable Prototype:** [The Sensory Atlas](https://github.com/spacelabdevteam-hub/the-sensory-atlas-prototype) ([Live Demo](https://spacejourney.app/play/roma-atlas/))
+- 🎮 **WebGL Playable Prototype:** [The Sensory Atlas: Roma](https://github.com/spacelabdevteam-hub/the-sensory-atlas-prototype) ([Live Demo](https://spacejourney.app/play/roma-atlas/))
 - 🎨 **Solarpunk UX Case Study:** [Behance Showcase](https://www.behance.net/gallery/255668901/Space-Journey-Solarpunk-UX-Itinerary-Planner)
 
 ### BibTeX Citation
@@ -164,11 +126,13 @@ Explore our city-level Parquet datasets, machine-readable manifests, and interac
   title        = {{The Sensory Impact Score (SIS): An Open Acoustic, Photic, and Crowd-Density Benchmark for Contemplative Urban Mobility}},
   year         = 2026,
   publisher    = {Zenodo / CERN},
-  version      = {3.3.0},
+  version      = {3.0.0},
   doi          = {10.5281/zenodo.22756473},
   url          = {https://doi.org/10.5281/zenodo.22756473}
 }
 ```
+
+
 
 ## Reproducible verification and publishing credentials
 
