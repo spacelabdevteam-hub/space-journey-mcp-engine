@@ -2,10 +2,10 @@
  * Space Journey — Sensory Earth Autonomous 218-Country Cultural Drip Pipeline (v2 — AEO/SEO/Entity Grounding)
  * Asymmetric Moat Architecture:
  *   - Strictly 1 country per UTC day (alphabetical A -> Z) + retrospective reconciliation.
+ *   - Integrates curated human-rights & endangered cultural heritage seed (scripts/cultural_heritage_seed.json).
  *   - Publishes rich, trilingual (EN/ES/PT), geospatial, Schema.org-typed cultural metadata
  *     linked strictly to https://spacejourney.app/earth/.
  *   - NEVER exposes raw radio stream URLs (HLS/MP3/Icecast) or raw YouTube/Spotify IDs.
- *   - Generates Hugging Face Dataset Cards (with explicit YAML configs -> data/train.jsonl).
  * Zero external dependencies (Node.js 22+).
  */
 
@@ -22,6 +22,7 @@ const ARTISTS_JSONL = path.join(OUT_DIR, 'local_artists.jsonl');
 const RADIOS_README = path.join(OUT_DIR, 'RADIOS_README.md');
 const ARTISTS_README = path.join(OUT_DIR, 'ARTISTS_README.md');
 const SUMMARY_MD = path.join(OUT_DIR, 'SENSORY_EARTH_DRIP.md');
+const HERITAGE_SEED_PATH = path.join(__dirname, 'cultural_heritage_seed.json');
 
 const OPEN_DATA_URL = 'https://space-journey-engine.spacelab-mcp.workers.dev/open-data/sensory-earth';
 const RADIO_HOSTS = ['https://de1.api.radio-browser.info', 'https://de2.api.radio-browser.info'];
@@ -124,7 +125,7 @@ async function fetchCountryRadios(iso, centroids) {
   return out;
 }
 
-function collectArtistsForCountries(publishedSet, centroids, iconicData, contemporaryData, organicData) {
+function collectArtistsForCountries(publishedSet, centroids, iconicData, contemporaryData, organicData, heritageSeed) {
   const byKey = new Map();
   const addArtist = ({ iso, artist, work, genre, era, bio, layer }) => {
     const code = String(iso || '').toUpperCase().trim();
@@ -167,6 +168,9 @@ function collectArtistsForCountries(publishedSet, centroids, iconicData, contemp
     });
   };
 
+  for (const a of (Array.isArray(heritageSeed?.artists) ? heritageSeed.artists : [])) {
+    addArtist({ iso: a.country, artist: a.name, work: a.work, genre: a.genre, era: a.era, bio: a.bio, layer: 'curated_human_rights_heritage' });
+  }
   for (const a of (Array.isArray(iconicData?.artists) ? iconicData.artists : [])) {
     addArtist({ iso: a.country, artist: a.name, work: a.track_title, genre: a.genre || a.family, era: a.era, bio: a.bio, layer: 'iconic_catalog' });
   }
@@ -177,7 +181,6 @@ function collectArtistsForCountries(publishedSet, centroids, iconicData, contemp
     addArtist({ iso: t.countryCode || t.country, artist: t.artist || t.channelTitle, work: t.title, genre: t.genre || t.contentType || 'community', era: t.decade || 'community', bio: '', layer: 'community_organic' });
   }
 
-  // Ensure every published territory has at least 1 indexable cultural entry so HF Dataset Viewer never renders an empty split
   for (const code of publishedSet) {
     const hasCountryArtist = [...byKey.values()].some((r) => r.country_iso === code);
     if (!hasCountryArtist) {
@@ -320,6 +323,8 @@ tags:
   - travel
   - contemplative-tourism
   - cultural-heritage
+  - human-rights
+  - women-in-music
   - local-artists
   - world-music
   - sensory-earth
@@ -343,11 +348,12 @@ Open, trilingual (\`en\`, \`es\`, \`pt\`), geospatial cultural index of local ar
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server (ChatGPT, Claude & Local LLMs):** \`${MCP_ENDPOINT}\` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
 - **Academic Benchmark DOI:** [CERN Zenodo \`${ZENODO_DOI}\`](https://doi.org/${ZENODO_DOI})
-- **Asymmetric Open Commons:** Raw third-party media IDs and external streaming links are intentionally excluded. Every record provides Schema.org \`MusicGroup\` / \`Country\` entity metadata, trilingual country names, coordinates, editorial context, and a direct canonical link to Space Journey Sensory Earth.
+- **Asymmetric Open Commons:** Raw third-party media IDs and external streaming links are intentionally excluded. Every record provides Schema.org \`MusicGroup\` entity metadata, trilingual country names, coordinates, editorial context, and a direct canonical link to Space Journey Sensory Earth.
+- **Cultural Preservation & Human Rights Commitment:** In territories facing severe restrictions on artistic freedom, gender equality, or minority heritage (including Afghanistan), Space Journey intentionally prioritizes and preserves women's voices, endangered folk traditions, and exiled musicians as living cultural memory.
 
 ## 🌍 Indexed Territories & Highlighted Local Artists
 
-| ISO | Territory (EN / ES) | Entries | Highlighted Local Artists / Status | Sensory Earth 3D |
+| ISO | Territory (EN / ES) | Entries | Highlighted Local Artists | Sensory Earth 3D |
 | :---: | :--- | :---: | :--- | :--- |
 ${rows.join('\n')}
 
@@ -397,7 +403,6 @@ async function main() {
   const publishedSet = new Set(state.published_countries || []);
   let newlyUnlockedIso = null;
 
-  // Strictly 1 country per UTC day (alphabetical A -> Z)
   if (state.last_drip_date_utc !== todayUtc || publishedSet.size === 0) {
     const nextIso = allIsoCodes.find((iso) => !publishedSet.has(iso));
     if (nextIso) {
@@ -432,7 +437,10 @@ async function main() {
     .filter((r) => publishedSet.has(r.country_iso))
     .sort((a, b) => a.country_iso.localeCompare(b.country_iso) || a.station_name.localeCompare(b.station_name, 'en'));
 
-  const allArtists = collectArtistsForCountries(publishedSet, centroids, iconicData, contemporaryData, organicData);
+  const heritageSeed = fs.existsSync(HERITAGE_SEED_PATH)
+    ? JSON.parse(fs.readFileSync(HERITAGE_SEED_PATH, 'utf8'))
+    : { artists: [] };
+  const allArtists = collectArtistsForCountries(publishedSet, centroids, iconicData, contemporaryData, organicData, heritageSeed);
 
   fs.writeFileSync(RADIOS_JSONL, allRadios.map((r) => JSON.stringify(r)).join('\n') + (allRadios.length ? '\n' : ''), 'utf8');
   fs.writeFileSync(ARTISTS_JSONL, allArtists.map((a) => JSON.stringify(a)).join('\n') + (allArtists.length ? '\n' : ''), 'utf8');
@@ -447,10 +455,10 @@ async function main() {
     '',
     `- **Territories unlocked:** ${state.published_countries.length} / ${state.total_territories} (alphabetical daily drip — strictly 1 country/day + retrospective community sync)`,
     `- **Curated radio stations indexed:** ${allRadios.length} ([Hugging Face: spacejourney/sensory-earth-radios](https://huggingface.co/datasets/spacejourney/sensory-earth-radios))`,
-    `- **Local artists & territory entries indexed:** ${allArtists.length} ([Hugging Face: spacejourney/sensory-earth-local-artists](https://huggingface.co/datasets/spacejourney/sensory-earth-local-artists))`,
+    `- **Local artists & works indexed:** ${allArtists.length} ([Hugging Face: spacejourney/sensory-earth-local-artists](https://huggingface.co/datasets/spacejourney/sensory-earth-local-artists))`,
     '- **License:** `CC-BY-4.0`',
     '',
-    '| ISO | Territory (EN / ES) | Radios | Entries | Sensory Earth Portal |',
+    '| ISO | Territory (EN / ES) | Radios | Artists | Sensory Earth Portal |',
     '| :---: | :--- | :---: | :---: | :--- |',
     ...state.published_countries.map((iso) => {
       const cn = countryNames(iso);
