@@ -1,0 +1,71 @@
+name: Sync Public Itineraries (GitHub + Hugging Face)
+
+on:
+  schedule:
+    # Runs every Wednesday and Sunday at 15:00 UTC (10:00 AM COT)
+    - cron: '0 15 * * 0,3'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-itineraries:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync public itineraries from spacejourney.app
+        run: node scripts/sync_public_itineraries.mjs
+
+      - name: Commit updated index if changed
+        id: commit
+        run: |
+          git config user.name "Space Journey"
+          git config user.email "spacelab.devteam@gmail.com"
+          git add data/public_itineraries_index.json data/public_itineraries_index.jsonl data/PUBLIC_ITINERARIES.md
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No new public itineraries detected; skipping empty commit."
+          else
+            COUNT=$(node -e "console.log(JSON.parse(require('fs').readFileSync('data/public_itineraries_index.json','utf8')).total_routes)")
+            git commit -m "data(itineraries): sync $COUNT public contemplative itineraries from spacejourney.app"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sync JSONL dataset to Hugging Face Hub
+        if: env.HF_TOKEN != '' && (steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch')
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python3 -m pip install --quiet huggingface_hub
+          python3 - <<'EOF'
+          import os
+          from huggingface_hub import HfApi
+
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          repo_id = "spacejourney/contemplative-public-itineraries-dataset"
+          api.create_repo(repo_id=repo_id, repo_type="dataset", exist_ok=True)
+          api.upload_file(
+              path_or_fileobj="data/public_itineraries_index.jsonl",
+              path_in_repo="data/train.jsonl",
+              repo_id=repo_id,
+              repo_type="dataset",
+              commit_message="data: automated sync of public contemplative itineraries from spacejourney.app",
+          )
+          api.upload_file(
+              path_or_fileobj="data/PUBLIC_ITINERARIES.md",
+              path_in_repo="README.md",
+              repo_id=repo_id,
+              repo_type="dataset",
+              commit_message="docs: update public itineraries directory table",
+          )
+          print(f"Synced to https://huggingface.co/datasets/{repo_id}")
+          EOF
