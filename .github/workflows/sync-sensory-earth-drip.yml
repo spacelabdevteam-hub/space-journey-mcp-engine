@@ -36,6 +36,7 @@ jobs:
           else
             DAY=$(node -e "console.log(JSON.parse(require('fs').readFileSync('data/sensory-earth/drip_state.json','utf8')).published_countries.length)")
             git commit -m "data(sensory-earth): Day $DAY cultural drip (radios & local artists index)"
+            git pull --rebase --autostash origin main
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
