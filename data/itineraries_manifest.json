@@ -1,0 +1,14 @@
+{
+  "dataset": "spacejourney/sensory-public-itineraries",
+  "schema_version": "2.0.0",
+  "source_endpoint": "https://spacejourney.app/wp-json/sj/v1/itineraries/open-index",
+  "record_count": 168,
+  "unique_destinations_count": 31,
+  "languages": [
+    "en",
+    "es",
+    "pt"
+  ],
+  "license": "CC-BY-4.0",
+  "canonical_portal": "https://spacejourney.app/planificador-de-viajes/"
+}
