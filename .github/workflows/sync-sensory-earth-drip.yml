@@ -1,0 +1,83 @@
+name: Sync Sensory Earth Cultural Index (Daily 226-Country Drip)
+
+on:
+  schedule:
+    # Runs daily at 14:00 UTC (09:00 AM COT) — unlocks 1 country/day alphabetically + retrospective updates
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sensory-earth-drip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run Sensory Earth daily drip & retrospective sync
+        run: node scripts/sync_sensory_earth_drip.mjs
+
+      - name: Commit updated Sensory Earth index if changed
+        id: commit
+        run: |
+          git config user.name "Space Journey"
+          git config user.email "spacelab.devteam@gmail.com"
+          git add data/sensory-earth/
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No Sensory Earth changes today; skipping empty commit."
+          else
+            DAY=$(node -e "console.log(JSON.parse(require('fs').readFileSync('data/sensory-earth/drip_state.json','utf8')).published_countries.length)")
+            git commit -m "data(sensory-earth): Day $DAY cultural drip (radios & local artists index)"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sync Radios & Local Artists datasets to Hugging Face Hub
+        if: env.HF_TOKEN != '' && (steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch')
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python3 -m pip install --quiet huggingface_hub
+          python3 - <<'EOF'
+          import os, json
+          from huggingface_hub import HfApi, CommitOperationAdd
+
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          state = json.loads(open("data/sensory-earth/drip_state.json", encoding="utf-8").read())
+          day = len(state["published_countries"])
+
+          radios_repo = "spacejourney/sensory-earth-radios"
+          api.create_repo(repo_id=radios_repo, repo_type="dataset", exist_ok=True)
+          api.create_commit(
+              repo_id=radios_repo,
+              repo_type="dataset",
+              operations=[
+                  CommitOperationAdd(path_in_repo="data/radios.jsonl", path_or_fileobj="data/sensory-earth/radios.jsonl"),
+                  CommitOperationAdd(path_in_repo="data/radios.csv", path_or_fileobj="data/sensory-earth/radios.csv"),
+                  CommitOperationAdd(path_in_repo="data/drip_state.json", path_or_fileobj="data/sensory-earth/drip_state.json"),
+              ],
+              commit_message=f"data(radios): Day {day} alphabetical drip & retrospective sync",
+          )
+
+          artists_repo = "spacejourney/sensory-earth-local-artists"
+          api.create_repo(repo_id=artists_repo, repo_type="dataset", exist_ok=True)
+          api.create_commit(
+              repo_id=artists_repo,
+              repo_type="dataset",
+              operations=[
+                  CommitOperationAdd(path_in_repo="data/local_artists.jsonl", path_or_fileobj="data/sensory-earth/local_artists.jsonl"),
+                  CommitOperationAdd(path_in_repo="data/local_artists.csv", path_or_fileobj="data/sensory-earth/local_artists.csv"),
+                  CommitOperationAdd(path_in_repo="data/drip_state.json", path_or_fileobj="data/sensory-earth/drip_state.json"),
+              ],
+              commit_message=f"data(artists): Day {day} alphabetical drip & retrospective sync",
+          )
+          print(f"Synced Day {day} to Hugging Face (radios & local artists).")
+          EOF
