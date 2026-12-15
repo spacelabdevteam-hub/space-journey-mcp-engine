@@ -14,10 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
 
@@ -34,7 +34,7 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No new public itineraries detected; skipping empty commit."
           else
-            COUNT=$(node -e "console.log(JSON.parse(require('fs').readFileSync('data/itineraries_manifest.json','utf8')).record_count)")
+            COUNT=$(python3 -c "import json; print(json.load(open('data/itineraries_manifest.json'))['record_count'])")
             git commit -m "data(itineraries): sync $COUNT public contemplative itineraries from spacejourney.app"
             git pull --rebase --autostash origin main
             git push
