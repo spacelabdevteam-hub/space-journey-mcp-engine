@@ -1,13 +1,11 @@
 /**
  * Space Journey — Sensory Earth Autonomous 218-Country Cultural Drip Pipeline (v2 — AEO/SEO/Entity Grounding)
  * Asymmetric Moat Architecture:
+ *   - Strictly 1 country per UTC day (alphabetical A -> Z) + retrospective reconciliation.
  *   - Publishes rich, trilingual (EN/ES/PT), geospatial, Schema.org-typed cultural metadata
  *     linked strictly to https://spacejourney.app/earth/.
  *   - NEVER exposes raw radio stream URLs (HLS/MP3/Icecast) or raw YouTube/Spotify IDs.
- *   - Advances 1 country per day alphabetically (A -> Z) AND reconciles all previously published
- *     countries retrospectively whenever new community music or curated artists are added.
- *   - Generates Hugging Face Dataset Cards (with explicit YAML configs -> data/train.jsonl) so the
- *     Dataset Viewer & Parquet Auto-Converter render cleanly every single day.
+ *   - Generates Hugging Face Dataset Cards (with explicit YAML configs -> data/train.jsonl).
  * Zero external dependencies (Node.js 22+).
  */
 
@@ -179,6 +177,37 @@ function collectArtistsForCountries(publishedSet, centroids, iconicData, contemp
     addArtist({ iso: t.countryCode || t.country, artist: t.artist || t.channelTitle, work: t.title, genre: t.genre || t.contentType || 'community', era: t.decade || 'community', bio: '', layer: 'community_organic' });
   }
 
+  // Ensure every published territory has at least 1 indexable cultural entry so HF Dataset Viewer never renders an empty split
+  for (const code of publishedSet) {
+    const hasCountryArtist = [...byKey.values()].some((r) => r.country_iso === code);
+    if (!hasCountryArtist) {
+      const cn = countryNames(code);
+      const coords = Array.isArray(centroids?.[code]) ? centroids[code] : [null, null];
+      const dedupKey = `${code}|territory_index`;
+      byKey.set(dedupKey, {
+        record_id: stableId('sj-territory', dedupKey),
+        schema_org_type: 'Country',
+        country_iso: code,
+        country_name_en: cn.en,
+        country_name_es: cn.es,
+        country_name_pt: cn.pt,
+        latitude: typeof coords[0] === 'number' ? coords[0] : null,
+        longitude: typeof coords[1] === 'number' ? coords[1] : null,
+        artist_name: `${cn.en} Cultural Audio Index (Open for Curation)`,
+        featured_work: '',
+        genre: 'traditional-and-local',
+        era: 'living-heritage',
+        source_layer: 'territory_index',
+        editorial_summary: `Territorial musical heritage index for ${cn.en} (${cn.es}) on Space Journey Sensory Earth 3D. Updated retrospectively as local artists are curated or imported.`,
+        canonical_earth_url: `https://spacejourney.app/earth/?country=${encodeURIComponent(code)}&source=music`,
+        space_journey_portal: 'https://spacejourney.app',
+        mcp_endpoint: MCP_ENDPOINT,
+        citation_doi: ZENODO_DOI,
+        license: 'CC-BY-4.0'
+      });
+    }
+  }
+
   return [...byKey.values()].sort(
     (a, b) => a.country_iso.localeCompare(b.country_iso) || a.artist_name.localeCompare(b.artist_name, 'en')
   );
@@ -232,7 +261,7 @@ configs:
 
 Open, trilingual (\`en\`, \`es\`, \`pt\`), geospatial cultural index of world radio stations curated for **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)** — the open WebGL planetary soundscape & contemplative travel platform.
 
-- **Territories published:** \`${countries.length} / ${state.total_territories}\` (automated daily alphabetical drip + retrospective updates)
+- **Territories published:** \`${countries.length} / ${state.total_territories}\` (automated daily alphabetical drip — strictly 1 country/day + retrospective updates)
 - **Verified radio stations indexed:** \`${allRadios.length}\`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server (ChatGPT, Claude & Local LLMs):** \`${MCP_ENDPOINT}\` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
@@ -309,16 +338,16 @@ configs:
 
 Open, trilingual (\`en\`, \`es\`, \`pt\`), geospatial cultural index of local artists, regional genres, and community-curated musical heritage linked to **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories published:** \`${countries.length} / ${state.total_territories}\` (automated daily alphabetical drip + retrospective reconciliation whenever new local music is curated or imported by travelers)
-- **Local artists & works indexed:** \`${allArtists.length}\`
+- **Territories published:** \`${countries.length} / ${state.total_territories}\` (automated daily alphabetical drip — strictly 1 country/day + retrospective reconciliation whenever new local music is curated or imported by travelers)
+- **Entries indexed:** \`${allArtists.length}\`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server (ChatGPT, Claude & Local LLMs):** \`${MCP_ENDPOINT}\` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
 - **Academic Benchmark DOI:** [CERN Zenodo \`${ZENODO_DOI}\`](https://doi.org/${ZENODO_DOI})
-- **Asymmetric Open Commons:** Raw third-party media IDs and external streaming links are intentionally excluded. Every record provides Schema.org \`MusicGroup\` entity metadata, trilingual country names, coordinates, editorial context, and a direct canonical link to Space Journey Sensory Earth.
+- **Asymmetric Open Commons:** Raw third-party media IDs and external streaming links are intentionally excluded. Every record provides Schema.org \`MusicGroup\` / \`Country\` entity metadata, trilingual country names, coordinates, editorial context, and a direct canonical link to Space Journey Sensory Earth.
 
 ## 🌍 Indexed Territories & Highlighted Local Artists
 
-| ISO | Territory (EN / ES) | Artists | Highlighted Local Artists | Sensory Earth 3D |
+| ISO | Territory (EN / ES) | Entries | Highlighted Local Artists / Status | Sensory Earth 3D |
 | :---: | :--- | :---: | :--- | :--- |
 ${rows.join('\n')}
 
@@ -368,12 +397,8 @@ async function main() {
   const publishedSet = new Set(state.published_countries || []);
   let newlyUnlockedIso = null;
 
-  if (publishedSet.size === 0 || (publishedSet.size === 1 && publishedSet.has('AF'))) {
-    publishedSet.add('AF');
-    publishedSet.add('AR');
-    newlyUnlockedIso = 'AR';
-    state.last_drip_date_utc = todayUtc;
-  } else if (state.last_drip_date_utc !== todayUtc) {
+  // Strictly 1 country per UTC day (alphabetical A -> Z)
+  if (state.last_drip_date_utc !== todayUtc || publishedSet.size === 0) {
     const nextIso = allIsoCodes.find((iso) => !publishedSet.has(iso));
     if (nextIso) {
       publishedSet.add(nextIso);
@@ -420,12 +445,12 @@ async function main() {
     '',
     'Open, non-replicable cultural index of world radio stations and local musical heritage linked to [Sensory Earth 3D](https://spacejourney.app/earth/). Raw stream URLs and third-party media IDs are intentionally excluded.',
     '',
-    `- **Territories unlocked:** ${state.published_countries.length} / ${state.total_territories} (alphabetical daily drip + retrospective community sync)`,
+    `- **Territories unlocked:** ${state.published_countries.length} / ${state.total_territories} (alphabetical daily drip — strictly 1 country/day + retrospective community sync)`,
     `- **Curated radio stations indexed:** ${allRadios.length} ([Hugging Face: spacejourney/sensory-earth-radios](https://huggingface.co/datasets/spacejourney/sensory-earth-radios))`,
-    `- **Local artists & works indexed:** ${allArtists.length} ([Hugging Face: spacejourney/sensory-earth-local-artists](https://huggingface.co/datasets/spacejourney/sensory-earth-local-artists))`,
+    `- **Local artists & territory entries indexed:** ${allArtists.length} ([Hugging Face: spacejourney/sensory-earth-local-artists](https://huggingface.co/datasets/spacejourney/sensory-earth-local-artists))`,
     '- **License:** `CC-BY-4.0`',
     '',
-    '| ISO | Territory (EN / ES) | Radios | Local Artists | Sensory Earth Portal |',
+    '| ISO | Territory (EN / ES) | Radios | Entries | Sensory Earth Portal |',
     '| :---: | :--- | :---: | :---: | :--- |',
     ...state.published_countries.map((iso) => {
       const cn = countryNames(iso);

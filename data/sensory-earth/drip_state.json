@@ -2,8 +2,7 @@
   "schema_version": "2.0.0",
   "total_territories": 218,
   "published_countries": [
-    "AF",
-    "AR"
+    "AF"
   ],
   "last_drip_date_utc": "2026-12-15"
 }
