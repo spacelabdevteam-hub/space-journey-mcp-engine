@@ -32,6 +32,7 @@ jobs:
         run: |
           git config user.name "Space Journey"
           git config user.email "spacelab.devteam@gmail.com"
+          git config core.autocrlf false
           git add data/itineraries_manifest.json data/PUBLIC_ITINERARIES.md
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -39,8 +40,7 @@ jobs:
           else
             COUNT=$(python3 -c "import json; print(json.load(open('data/itineraries_manifest.json'))['record_count'])")
             git commit -m "data(itineraries): sync $COUNT public contemplative itineraries from spacejourney.app"
-            git pull --rebase --autostash origin main
-            git push origin HEAD:main
+            git push origin HEAD:main || (git checkout -- . && git pull --rebase origin main && git push origin HEAD:main)
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
