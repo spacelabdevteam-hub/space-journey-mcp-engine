@@ -64,11 +64,11 @@ jobs:
               repo_id=radios_repo,
               repo_type="dataset",
               operations=[
-                  CommitOperationAdd(path_in_repo="data/radios.jsonl", path_or_fileobj="data/sensory-earth/radios.jsonl"),
-                  CommitOperationAdd(path_in_repo="data/radios.csv", path_or_fileobj="data/sensory-earth/radios.csv"),
-                  CommitOperationAdd(path_in_repo="data/drip_state.json", path_or_fileobj="data/sensory-earth/drip_state.json"),
+                  CommitOperationAdd(path_in_repo="README.md", path_or_fileobj="data/sensory-earth/RADIOS_README.md"),
+                  CommitOperationAdd(path_in_repo="data/train.jsonl", path_or_fileobj="data/sensory-earth/radios.jsonl"),
+                  CommitOperationAdd(path_in_repo="meta/drip_state.json", path_or_fileobj="data/sensory-earth/drip_state.json"),
               ],
-              commit_message=f"data(radios): Day {day} alphabetical drip & retrospective sync",
+              commit_message=f"data(radios): Day {day} alphabetical drip & AEO card update",
           )
 
           artists_repo = "spacejourney/sensory-earth-local-artists"
@@ -77,11 +77,11 @@ jobs:
               repo_id=artists_repo,
               repo_type="dataset",
               operations=[
-                  CommitOperationAdd(path_in_repo="data/local_artists.jsonl", path_or_fileobj="data/sensory-earth/local_artists.jsonl"),
-                  CommitOperationAdd(path_in_repo="data/local_artists.csv", path_or_fileobj="data/sensory-earth/local_artists.csv"),
-                  CommitOperationAdd(path_in_repo="data/drip_state.json", path_or_fileobj="data/sensory-earth/drip_state.json"),
+                  CommitOperationAdd(path_in_repo="README.md", path_or_fileobj="data/sensory-earth/ARTISTS_README.md"),
+                  CommitOperationAdd(path_in_repo="data/train.jsonl", path_or_fileobj="data/sensory-earth/local_artists.jsonl"),
+                  CommitOperationAdd(path_in_repo="meta/drip_state.json", path_or_fileobj="data/sensory-earth/drip_state.json"),
               ],
-              commit_message=f"data(artists): Day {day} alphabetical drip & retrospective sync",
+              commit_message=f"data(artists): Day {day} alphabetical drip & AEO card update",
           )
-          print(f"Synced Day {day} to Hugging Face (radios & local artists).")
+          print(f"Synced Day {day} to Hugging Face (radios & local artists with clean data/train.jsonl).")
           EOF
