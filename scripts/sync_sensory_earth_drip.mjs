@@ -5,7 +5,7 @@
  *   - NEVER exposes raw radio stream URLs (HLS/MP3/Icecast) or raw YouTube/Spotify IDs.
  *   - Advances 1 country per day alphabetically (A -> Z) AND reconciles all previously published
  *     countries retrospectively whenever new community music or curated artists are added.
- *   - Fonoteca remains on standby by design.
+ *   - Uses Cloudflare Edge /open-data/sensory-earth relay for reliable GitHub Actions access.
  * Zero external dependencies (Node.js 22+).
  */
 
@@ -23,20 +23,13 @@ const ARTISTS_JSONL = path.join(OUT_DIR, 'local_artists.jsonl');
 const ARTISTS_CSV = path.join(OUT_DIR, 'local_artists.csv');
 const SUMMARY_MD = path.join(OUT_DIR, 'SENSORY_EARTH_DRIP.md');
 
-const CENTROIDS_URL = 'https://spacejourney.app/earth/assets/data/country_centroids.json';
-const ICONIC_URL = 'https://spacejourney.app/earth/assets/data/iconic_artists.json';
-const CONTEMPORARY_URL = 'https://spacejourney.app/earth/assets/data/sensory_contemporary_catalog.json';
-const ORGANIC_POOL_URL = 'https://spacejourney.app/earth/organic-pool.php';
+const OPEN_DATA_URL = 'https://space-journey-engine.spacelab-mcp.workers.dev/open-data/sensory-earth';
 const RADIO_HOSTS = ['https://de1.api.radio-browser.info', 'https://de2.api.radio-browser.info'];
 
 const regionNamesEn = new Intl.DisplayNames(['en'], { type: 'region' });
 
 function countryName(iso) {
-  try {
-    return regionNamesEn.of(iso) || iso;
-  } catch {
-    return iso;
-  }
+  try { return regionNamesEn.of(iso) || iso; } catch { return iso; }
 }
 
 function cleanText(value, maxLen = 200) {
@@ -83,10 +76,7 @@ async function fetchCountryRadios(iso) {
     const data = await fetchJsonSafe(
       `${host}/json/stations/bycountrycodeexact/${encodeURIComponent(iso)}?limit=12&order=votes&reverse=true&hidebroken=true`
     );
-    if (Array.isArray(data)) {
-      rawStations = data;
-      break;
-    }
+    if (Array.isArray(data)) { rawStations = data; break; }
   }
   if (!Array.isArray(rawStations)) return [];
 
@@ -100,11 +90,7 @@ async function fetchCountryRadios(iso) {
     if (seenNames.has(normKey)) continue;
     seenNames.add(normKey);
 
-    const tags = cleanText(st.tags, 160)
-      .split(',')
-      .map((t) => t.trim())
-      .filter(Boolean)
-      .slice(0, 6);
+    const tags = cleanText(st.tags, 160).split(',').map((t) => t.trim()).filter(Boolean).slice(0, 6);
     const lang = cleanText(st.language, 60) || 'local';
     const vibe = /classic|ambient|jazz|chill|lounge|acoustic|folk/i.test(tags.join(' '))
       ? 'calm'
@@ -131,7 +117,6 @@ async function fetchCountryRadios(iso) {
 
 function collectArtistsForCountries(publishedSet, iconicData, contemporaryData, organicData) {
   const byKey = new Map();
-
   const addArtist = ({ iso, artist, work, genre, era, layer }) => {
     const code = String(iso || '').toUpperCase().trim();
     if (!publishedSet.has(code)) return;
@@ -182,12 +167,11 @@ async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const todayUtc = new Date().toISOString().slice(0, 10);
 
-  const [centroids, iconicData, contemporaryData, organicData] = await Promise.all([
-    fetchJsonSafe(CENTROIDS_URL, {}),
-    fetchJsonSafe(ICONIC_URL, { artists: [] }),
-    fetchJsonSafe(CONTEMPORARY_URL, { tracks: [] }),
-    fetchJsonSafe(ORGANIC_POOL_URL, { tracks: [] })
-  ]);
+  const openData = await fetchJsonSafe(OPEN_DATA_URL, {});
+  const centroids = openData?.centroids || {};
+  const iconicData = openData?.iconic || { artists: [] };
+  const contemporaryData = openData?.contemporary || { tracks: [] };
+  const organicData = openData?.organic || { tracks: [] };
 
   const allIsoCodes = Object.keys(centroids || {})
     .filter((k) => /^[A-Z]{2}$/.test(k))

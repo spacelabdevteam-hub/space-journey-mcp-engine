@@ -1,6 +1,6 @@
 /**
  * Space Journey — Autonomous Public Itineraries Indexer (Schema v2.0.0)
- * Canonical source: https://spacejourney.app/wp-json/sj/v1/itineraries/open-index
+ * Canonical source: https://spacejourney.app/wp-json/sj/v1/itineraries/open-index (via Cloudflare Edge relay)
  * Syncs to:
  *   - GitHub: spacelabdevteam-hub/space-journey-mcp-engine (data/)
  *   - Hugging Face: spacejourney/sensory-public-itineraries (data/public_itineraries.{jsonl,csv}, data/itineraries_manifest.json)
@@ -14,7 +14,8 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '..', 'data');
-const SOURCE_URL = 'https://spacejourney.app/wp-json/sj/v1/itineraries/open-index';
+const SOURCE_URL = 'https://space-journey-engine.spacelab-mcp.workers.dev/open-data/itineraries';
+const CANONICAL_SOURCE_ENDPOINT = 'https://spacejourney.app/wp-json/sj/v1/itineraries/open-index';
 const SITE_ROOT = 'https://spacejourney.app';
 const ROUTE_PATHS = {
   es: '/ruta/',
@@ -201,7 +202,7 @@ async function main() {
   const manifest = {
     dataset: 'spacejourney/sensory-public-itineraries',
     schema_version: '2.0.0',
-    source_endpoint: SOURCE_URL,
+    source_endpoint: CANONICAL_SOURCE_ENDPOINT,
     record_count: records.length,
     unique_destinations_count: uniqueDestinations.length,
     languages: [...new Set(records.map((r) => r.language))].sort(),
