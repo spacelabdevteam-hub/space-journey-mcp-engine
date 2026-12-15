@@ -5,7 +5,7 @@ Open, non-replicable cultural index of world radio stations and local musical he
 - **Territories unlocked:** 1 / 218 (alphabetical daily drip + retrospective community sync)
 - **Curated radio stations indexed:** 8 ([Hugging Face: spacejourney/sensory-earth-radios](https://huggingface.co/datasets/spacejourney/sensory-earth-radios))
 - **Local artists & works indexed:** 0 ([Hugging Face: spacejourney/sensory-earth-local-artists](https://huggingface.co/datasets/spacejourney/sensory-earth-local-artists))
-- **Latest territory added:** Afghanistan (`AF`)
+- **Latest territory added:** Retrospective reconciliation
 - **License:** `CC-BY-4.0`
 
 ## Unlocked Territories
