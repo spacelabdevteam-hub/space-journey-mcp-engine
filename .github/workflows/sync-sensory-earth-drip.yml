@@ -1,9 +1,9 @@
-name: Sync Sensory Earth Cultural Index (Daily 226-Country Drip)
+name: Sync Sensory Earth Cultural Index (Daily 218-Country Drip)
 
 on:
   schedule:
-    # Runs daily at 14:00 UTC (09:00 AM COT) — unlocks 1 country/day alphabetically + retrospective updates
-    - cron: '0 14 * * *'
+    # Runs daily at 14:17 UTC (09:17 AM COT, off-peak minute) — unlocks 1 country/day alphabetically + retrospective updates
+    - cron: '17 14 * * *'
   workflow_dispatch:
 
 permissions:
