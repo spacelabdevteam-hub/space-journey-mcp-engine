@@ -36,8 +36,8 @@ configs:
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural index of local artists, canonical musical families/subgenres (`genres.json` v3.0), and decades linked to **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories published:** `2 / 218` (automated daily alphabetical drip — strictly 1 country/day + retrospective reconciliation)
-- **Entries indexed:** `15`
+- **Territories published:** `3 / 218` (automated daily alphabetical drip — strictly 1 country/day + retrospective reconciliation)
+- **Entries indexed:** `23`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** `https://space-journey-engine.spacelab-mcp.workers.dev/mcp` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
 - **Academic Benchmark DOI:** [CERN Zenodo `10.5281/zenodo.22756473`](https://doi.org/10.5281/zenodo.22756473)
@@ -50,6 +50,7 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural
 | :---: | :--- | :---: | :--- | :--- |
 | `AF` | Afghanistan / Afganistán | 7 | Aryana Sayeed, Elaha Soroor, Naghma (Shaperai Naghma) | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=AF&source=music) |
 | `AL` | Albania / Albania | 8 | Alban Skënderaj, Bujar Qamili, Eda Zari | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=AL&source=music) |
+| `DZ` | Algeria / Argelia | 8 | Cheikha Rimitti, Djura (DjurDjura), Idir | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=DZ&source=music) |
 
 ## 💻 Load in Python
 

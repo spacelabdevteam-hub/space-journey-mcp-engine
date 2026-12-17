@@ -34,8 +34,8 @@ configs:
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural index of world radio stations curated for **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories published:** `2 / 218` (automated daily alphabetical drip — strictly 1 country/day + retrospective updates)
-- **Verified radio stations indexed:** `16`
+- **Territories published:** `3 / 218` (automated daily alphabetical drip — strictly 1 country/day + retrospective updates)
+- **Verified radio stations indexed:** `24`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** `https://space-journey-engine.spacelab-mcp.workers.dev/mcp` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
 - **Academic Benchmark DOI:** [CERN Zenodo `10.5281/zenodo.22756473`](https://doi.org/10.5281/zenodo.22756473)
@@ -47,6 +47,7 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural
 | :---: | :--- | :---: | :--- | :--- |
 | `AF` | Afghanistan / Afganistán | 8 | 80s Forever Radio, Al jazeera, Ambient Space | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AF&source=radio) |
 | `AL` | Albania / Albania | 8 | Albania News 24 TV, MCN Radio - Tirana 103.1 FM, My Music Radio - Tirana 97.3 FM | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AL&source=radio) |
+| `DZ` | Algeria / Argelia | 8 | 109.0 FM Christmas Kids, A ntinea Radio, Beur FM | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=DZ&source=radio) |
 
 ## 💻 Load in Python
 
