@@ -1,9 +1,8 @@
-import json
 import os
 import urllib.request
 from huggingface_hub import HfApi, CommitOperationAdd
 
-HEADERS = {"User-Agent": "SpaceJourney-HF-Sync/1.0"}
+HEADERS = {"User-Agent": "SpaceJourney-HF-Sync/2.0"}
 
 
 def fetch_text(url: str) -> str:
@@ -12,94 +11,108 @@ def fetch_text(url: str) -> str:
         return resp.read().decode("utf-8")
 
 
+LUXURY_CSS_BLOCK = """
+    /* === Space Journey Solarpunk Luxury & PSM Upgrade === */
+    :root {
+      --amber: #10B981;
+      --accent: #059669;
+    }
+    .sj-brand-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .sj-brand-header img {
+      height: 40px;
+      width: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(232, 197, 125, 0.35);
+      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.28);
+    }
+    .badge-pill {
+      background: rgba(16, 185, 129, 0.12) !important;
+      border: 1px solid rgba(16, 185, 129, 0.38) !important;
+      color: #00E599 !important;
+    }
+    .sj-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #00E599;
+      display: inline-block;
+      animation: sj-dot-pulse 2.2s ease-in-out infinite;
+    }
+    .card-id {
+      color: #E8C57D !important;
+      background: rgba(232, 197, 125, 0.12) !important;
+      border: 1px solid rgba(232, 197, 125, 0.25);
+    }
+    .control-panel {
+      position: relative;
+      overflow: hidden;
+      animation: sj-materialize 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .control-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 1.5px;
+      background: conic-gradient(from var(--sj-angle, 0deg), transparent 0deg, rgba(16,185,129,0.7) 55deg, rgba(232,197,125,0.8) 110deg, transparent 170deg, transparent 360deg);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      animation: sj-orbit 9s linear infinite;
+    }
+    .card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease !important;
+    }
+    .card:hover {
+      transform: translateY(-4px) !important;
+      border-color: rgba(16, 185, 129, 0.45) !important;
+      box-shadow: 0 14px 36px rgba(16, 185, 129, 0.14) !important;
+    }
+    @property --sj-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+    @keyframes sj-orbit { to { --sj-angle: 360deg; } }
+    @keyframes sj-materialize { from { opacity: 0; filter: blur(6px); transform: scale(0.985); } to { opacity: 1; filter: blur(0); transform: scale(1); } }
+    @keyframes sj-dot-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(0, 229, 153, 0.65); } 50% { box-shadow: 0 0 0 7px rgba(0, 229, 153, 0); } }
+    @media (prefers-reduced-motion: reduce) {
+      .control-panel, .control-panel::before, .sj-pulse-dot { animation: none !important; }
+      .control-panel::before { background: linear-gradient(135deg, #10B981, #E8C57D); }
+    }
+  </style>"""
+
+
 def main():
     api = HfApi(token=os.environ["HF_TOKEN"])
-
     html = fetch_text("https://huggingface.co/spaces/spacejourney/sensory-impact-explorer/raw/main/index.html")
-    if "btn-ny" in html and "NY_DATA" in html:
-        print("sensory-impact-explorer/index.html already includes New York Circuit; skipping HTML patch.")
+
+    if "Space Journey Solarpunk Luxury & PSM Upgrade" in html:
+        print("sensory-impact-explorer/index.html already has Solarpunk Luxury & PSM upgrade.")
         return
 
-    ny_raw = json.loads(
-        fetch_text("https://huggingface.co/datasets/spacejourney/new-york-sensory-impact-dataset/resolve/main/data/new-york_sensory_dataset_v1.json")
-    )
-    ny_clean = []
-    for idx, item in enumerate(ny_raw, 1):
-        ny_clean.append({
-            "id": f"NYC-{idx:02d}",
-            "name": item.get("name") or item.get("name_es") or f"New York Sanctuary {idx}",
-            "category": item.get("category") or "Curated Sanctuary",
-            "neighborhood": item.get("neighborhood") or "New York City",
-            "sis_score": int(item.get("sis_score") or 90),
-            "acoustic_noise_db": int(item.get("acoustic_noise_db") or 48),
-            "golden_hour_window": item.get("golden_hour_window") or "07:00 - 09:00 EST",
-            "canonical_url": item.get("canonical_url") or "https://spacejourney.app/en/new-york/",
-            "description": (item.get("description") or item.get("description_en") or item.get("editorial_summary") or "")[:280],
-        })
+    assert "</style>" in html, "</style> tag not found"
+    html = html.replace("</style>", LUXURY_CSS_BLOCK, 1)
 
-    ny_json = json.dumps(ny_clean, ensure_ascii=False)
-    total_count = 60 + len(ny_clean)
-
-    html = html.replace(
-        "<title>The Sensory Atlas — Interactive Explorer (Rome, Paris, London & Mexico City)</title>",
-        "<title>The Sensory Atlas — Interactive Explorer (Rome, Paris, London, Mexico City & New York)</title>",
+    old_badge = '<div class="badge-pill">🌿 The Sensory Atlas · Hugging Face Live Hub</div>'
+    new_badge = (
+        '<div class="sj-brand-header">'
+        '<img src="https://spacejourney.app/welcome-extension-chrome/assets/store-icon-128.png?v=34" alt="Space Journey Logo" />'
+        '<div class="badge-pill" style="margin-bottom:0;"><span class="sj-pulse-dot"></span> THE SENSORY ATLAS · HUGGING FACE LIVE HUB</div>'
+        '</div>'
     )
-    html = html.replace(
-        "across 60 contemplative sanctuaries in Rome, Paris, London & Mexico City.",
-        f"across {total_count} contemplative sanctuaries in Rome, Paris, London, Mexico City & New York — plus our live 218-territory Sensory Earth Cultural Index.",
-    )
-    for nl in ("\r\n", "\n"):
-        html = html.replace(
-            f".city-tabs {{{nl}      display: flex;{nl}      gap: 12px;{nl}      margin-bottom: 24px;{nl}    }}",
-            f".city-tabs {{{nl}      display: flex;{nl}      flex-wrap: wrap;{nl}      gap: 10px;{nl}      margin-bottom: 24px;{nl}    }}",
-        )
-        html = html.replace(
-            f"background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(217, 119, 6, 0.2) 100%);{nl}      border-color: var(--amber);",
-            f"background: linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(5, 150, 105, 0.22) 100%);{nl}      border-color: var(--emerald);",
-        )
-    html = html.replace(
-        "background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);",
-        "background: linear-gradient(135deg, #10B981 0%, #059669 100%);",
-    )
-    html = html.replace(
-        "box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4);",
-        "box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);",
-    )
-
-    old_links = '<a class="btn-link" href="https://huggingface.co/datasets/spacejourney/global-sensory-impact-benchmark" target="_blank" style="border-color: var(--gold); color: var(--gold);">🌍 Global Benchmark (70+)</a>'
-    new_links = (
-        '<a class="btn-link" href="https://huggingface.co/datasets/spacejourney/new-york-sensory-impact-dataset" target="_blank">🗽 New York</a>\n'
-        f'        <a class="btn-link" href="https://huggingface.co/datasets/spacejourney/global-sensory-impact-benchmark" target="_blank" style="border-color: var(--gold); color: var(--gold);">🌍 Global Benchmark ({total_count}+)</a>\n'
-        '        <a class="btn-link" href="https://spacejourney.app/earth/" target="_blank" style="border-color: var(--emerald); color: var(--emerald);">🎵 Sensory Earth 3D (218)</a>\n'
-        '        <a class="btn-link" href="https://huggingface.co/datasets/spacejourney/sensory-public-itineraries" target="_blank">🧭 Public Itineraries</a>\n'
-        '        <a class="btn-link" href="https://huggingface.co/spaces/spacejourney/sensory-earth-mcp" target="_blank">🤖 Live MCP Space</a>'
-    )
-    assert old_links in html, "old_links not found"
-    html = html.replace(old_links, new_links, 1)
-
-    old_tab = '<button class="city-btn" id="btn-cdmx" onclick="switchCity(\'cdmx\')">🦅 Mexico City Circuit (15)</button>'
-    new_tab = old_tab + f'\n        <button class="city-btn" id="btn-ny" onclick="switchCity(\'ny\')">🗽 New York Circuit ({len(ny_clean)})</button>'
-    assert old_tab in html, "old_tab not found"
-    html = html.replace(old_tab, new_tab, 1)
-
-    replaced_map = False
-    for nl in ("\r\n", "\n"):
-        old_map = f"    const cityMap = {{{nl}      rome: ROME_DATA,{nl}      paris: PARIS_DATA,{nl}      london: LONDON_DATA,{nl}      cdmx: CDMX_DATA{nl}    }};"
-        if old_map in html:
-            new_map = f"    const NY_DATA = {ny_json};{nl}    const cityMap = {{{nl}      rome: ROME_DATA,{nl}      paris: PARIS_DATA,{nl}      london: LONDON_DATA,{nl}      cdmx: CDMX_DATA,{nl}      ny: NY_DATA{nl}    }};"
-            html = html.replace(old_map, new_map, 1)
-            replaced_map = True
-            break
-    assert replaced_map, "cityMap block not found"
-    html = html.replace("['rome', 'paris', 'london', 'cdmx'].forEach", "['rome', 'paris', 'london', 'cdmx', 'ny'].forEach")
+    if old_badge in html:
+        html = html.replace(old_badge, new_badge, 1)
 
     api.create_commit(
         repo_id="spacejourney/sensory-impact-explorer",
         repo_type="space",
         operations=[CommitOperationAdd(path_in_repo="index.html", path_or_fileobj=html.encode("utf-8"))],
-        commit_message=f"feat(explorer): add New York Circuit ({len(ny_clean)} refuges), Sensory Earth & MCP quick links + Solarpunk green",
+        commit_message="design(explorer): upgrade to Solarpunk Luxury palette (#10B981 + #E8C57D), official logo & PSM animation",
     )
-    print(f"Updated sensory-impact-explorer/index.html with {len(ny_clean)} New York sanctuaries (total {total_count}).")
+    print("Upgraded sensory-impact-explorer/index.html to Solarpunk Luxury + PSM design.")
 
 
 if __name__ == "__main__":
