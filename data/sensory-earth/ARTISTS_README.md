@@ -36,8 +36,8 @@ configs:
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural index of local artists, canonical musical families/subgenres (`genres.json` v3.0), and decades linked to **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories published:** `6 / 218` (automated daily alphabetical drip — strictly 1 country/day + retrospective reconciliation)
-- **Entries indexed:** `38`
+- **Territories published:** `7 / 218` (automated daily alphabetical drip — strictly 1 country/day + retrospective reconciliation)
+- **Entries indexed:** `43`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** `https://space-journey-engine.spacelab-mcp.workers.dev/mcp` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
 - **Academic Benchmark DOI:** [CERN Zenodo `10.5281/zenodo.22756473`](https://doi.org/10.5281/zenodo.22756473)
@@ -54,6 +54,7 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural
 | `AS` | American Samoa / Samoa Americana | 5 | American Samoa Arts Council Choir, J Boog, Jerome Grey | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=AS&source=music) |
 | `AD` | Andorra / Andorra | 5 | Anonymous, Cor dels Petits Cantors d'Andorra, Marta Roure | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=AD&source=music) |
 | `AO` | Angola / Angola | 5 | Aline Frazão, Bonga (Bonga Kuenda), Lourdes Van-Dúnem | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=AO&source=music) |
+| `AQ` | Antarctica / Antártida | 5 | Andrea Polli, Cheryl E. Leonard, Douglas Quin | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=AQ&source=music) |
 
 ## 💻 Load in Python
 

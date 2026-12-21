@@ -2,9 +2,9 @@
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`) cultural index of world radio stations and local musical heritage linked to [Sensory Earth 3D](https://spacejourney.app/earth/). Raw stream URLs and third-party media IDs are intentionally excluded.
 
-- **Territories unlocked:** 6 / 218 (strictly 1 country/day + retrospective sync)
-- **Curated radio stations indexed:** 48 ([Hugging Face: spacejourney/sensory-earth-radios](https://huggingface.co/datasets/spacejourney/sensory-earth-radios))
-- **Local artists & works indexed:** 38 ([Hugging Face: spacejourney/sensory-earth-local-artists](https://huggingface.co/datasets/spacejourney/sensory-earth-local-artists))
+- **Territories unlocked:** 7 / 218 (strictly 1 country/day + retrospective sync)
+- **Curated radio stations indexed:** 56 ([Hugging Face: spacejourney/sensory-earth-radios](https://huggingface.co/datasets/spacejourney/sensory-earth-radios))
+- **Local artists & works indexed:** 43 ([Hugging Face: spacejourney/sensory-earth-local-artists](https://huggingface.co/datasets/spacejourney/sensory-earth-local-artists))
 - **License:** `CC-BY-4.0`
 
 | ISO | Territory (EN / ES) | Radios | Artists | Sensory Earth Portal |
@@ -15,3 +15,4 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`) cultural index of wo
 | `AS` | American Samoa / Samoa Americana | 8 | 5 | [Explore American Samoa](https://spacejourney.app/earth/?country=AS&source=radio) |
 | `AD` | Andorra / Andorra | 8 | 5 | [Explore Andorra](https://spacejourney.app/earth/?country=AD&source=radio) |
 | `AO` | Angola / Angola | 8 | 5 | [Explore Angola](https://spacejourney.app/earth/?country=AO&source=radio) |
+| `AQ` | Antarctica / Antártida | 8 | 5 | [Explore Antarctica](https://spacejourney.app/earth/?country=AQ&source=radio) |
