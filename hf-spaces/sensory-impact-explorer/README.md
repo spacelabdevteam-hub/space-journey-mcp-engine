@@ -6,7 +6,7 @@ colorTo: yellow
 sdk: static
 pinned: false
 license: cc-by-4.0
-short_description: Acoustic, sensory refuge & cultural soundscape explorer for global cities and 218 territories.
+short_description: Acoustic refuges & 218-territory cultural soundscapes.
 tags:
   - acoustic-telemetry
   - urban-soundscape
