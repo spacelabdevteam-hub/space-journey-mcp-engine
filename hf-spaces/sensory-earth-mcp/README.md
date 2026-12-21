@@ -8,7 +8,7 @@ sdk_version: 5.29.0
 app_file: app.py
 pinned: false
 license: cc-by-4.0
-short_description: Live 218-territory cultural music, world radio & contemplative itinerary MCP server.
+short_description: Live 218-territory music, radio & itinerary MCP server.
 tags:
   - mcp-server-track
   - mcp
