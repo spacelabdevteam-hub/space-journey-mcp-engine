@@ -34,8 +34,8 @@ configs:
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural index of world radio stations curated for **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories published:** `7 / 218` (automated daily alphabetical drip — strictly 1 country/day + retrospective updates)
-- **Verified radio stations indexed:** `56`
+- **Territories published:** `8 / 218` (automated daily alphabetical drip — strictly 1 country/day + retrospective updates)
+- **Verified radio stations indexed:** `62`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** `https://space-journey-engine.spacelab-mcp.workers.dev/mcp` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
 - **Academic Benchmark DOI:** [CERN Zenodo `10.5281/zenodo.22756473`](https://doi.org/10.5281/zenodo.22756473)
@@ -52,11 +52,57 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural
 | `AD` | Andorra / Andorra | 8 | Antenna Web la Vella, Antenna Web Ransol, Flaix FM Andorra | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AD&source=radio) |
 | `AO` | Angola / Angola | 8 | Absolute country, AfriRádio, Ebnézer Rádio | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AO&source=radio) |
 | `AQ` | Antarctica / Antártida | 8 | Gachi Station (Ukrainian playlist) #1, Gachi Station #1, Gachi Station #2 | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AQ&source=radio) |
+| `AG` | Antigua & Barbuda / Antigua y Barbuda | 6 | Antigua Observer Radio 91.1 St. John's, Caribbean Radio Lighthouse, Flava FM 100.7 | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AG&source=radio) |
 
-## 💻 Load in Python
+## 🔗 Connected Space Journey Open-Data Ecosystem
+
+| Resource | Role | Link |
+| :--- | :--- | :--- |
+| **Sensory Earth 3D Portal** | Interactive 3D globe (218 territories, 7 languages) | [spacejourney.app/earth/](https://spacejourney.app/earth/) |
+| **Local Artists Cultural Index** | Companion dataset of 1,116+ curated local artists | [spacejourney/sensory-earth-local-artists](https://huggingface.co/datasets/spacejourney/sensory-earth-local-artists) |
+| **Public Contemplative Itineraries** | Human-paced travel routes & sensory sanctuaries | [spacejourney/sensory-public-itineraries](https://huggingface.co/datasets/spacejourney/sensory-public-itineraries) |
+| **Global Sensory Impact Benchmark** | Acoustic & urban comfort benchmark (SIS v3.0) | [spacejourney/global-sensory-impact-benchmark](https://huggingface.co/datasets/spacejourney/global-sensory-impact-benchmark) |
+| **Open MCP Engine (GitHub)** | Source code, tests & live Cloudflare Worker MCP | [spacelabdevteam-hub/space-journey-mcp-engine](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine) |
+
+## 💻 Quickstart: Python (`datasets`) & Zero-Download SQL (`DuckDB`)
 
 ```python
 from datasets import load_dataset
 ds = load_dataset("spacejourney/sensory-earth-radios", split="train")
 print(ds[0])
+```
+
+```sql
+-- Query directly from Hugging Face via DuckDB (no local download required)
+SELECT country_iso, station_name, sensory_vibe, canonical_earth_url
+FROM read_json_auto('hf://datasets/spacejourney/sensory-earth-radios/data/train.jsonl')
+LIMIT 10;
+```
+
+## 🤖 Connect Any AI Agent (MCP) in 30 Seconds
+
+Connect Claude, ChatGPT, Cursor, or `smolagents` directly to the live **Space Journey MCP Engine** (`explore_sensory_earth`, `plan_contemplative_journey`, `discover_secret_haven`, `publish_itinerary_route`):
+
+```json
+{
+  "mcpServers": {
+    "space-journey-engine": {
+      "url": "https://space-journey-engine.spacelab-mcp.workers.dev/mcp"
+    }
+  }
+}
+```
+
+## 📚 Academic Citation (BibTeX)
+
+```bibtex
+@dataset{duque_romero_2026_sensory_earth_radios,
+  author       = {Duque Romero, Daniel Adolfo and {Space Journey Studio}},
+  title        = {Space Journey Sensory Earth — World Radios Cultural Index (218 Territories)},
+  year         = 2026,
+  publisher    = {Hugging Face / Space Journey Studio},
+  version      = {2.1.0},
+  url          = {https://huggingface.co/datasets/spacejourney/sensory-earth-radios},
+  note         = {Companion open cultural index to CERN Zenodo Benchmark DOI: 10.5281/zenodo.22756473}
+}
 ```
