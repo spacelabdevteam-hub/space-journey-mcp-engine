@@ -90,7 +90,7 @@ Instead of static offline queries, AI developers can connect any **Model Context
 
 ```bibtex
 @dataset{duque_romero_2026_sis,
-  author       = {Duque Romero, Adolfo Daniel and {Space Journey Research Lab}},
+  author       = {Duque Romero, Daniel Adolfo and {Space Journey Research Lab}},
   title        = {{The Sensory Impact Score (SIS): An Open Acoustic, Photic, and Crowd-Density Benchmark for Contemplative Urban Mobility}},
   year         = 2026,
   publisher    = {Zenodo / CERN},

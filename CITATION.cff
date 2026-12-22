@@ -3,9 +3,8 @@ message: "If you use this software in your research or application, please cite 
 title: "Space Journey MCP Engine: Open Protocol & Model Context Server for Contemplative Travel, Urban Acoustic Health, and Topographic Sensory Impact Score"
 authors:
   - family-names: "Duque Romero"
-    given-names: "Daniel"
+    given-names: "Daniel Adolfo"
     affiliation: "Space Lab / Space Journey"
-    email: "spacelab.devteam@gmail.com"
   - name: "Space Journey Research Team"
     affiliation: "Space Lab"
     website: "https://spacejourney.app"
