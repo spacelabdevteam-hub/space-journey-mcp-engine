@@ -1,0 +1,37 @@
+name: Sync SIS v2.0 City & Global Datasets (from sensory-impact-score-datasets)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '29 15 1 * *'
+
+jobs:
+  sync-sis-cities:
+    name: Validate & Publish 5 City Datasets + Global Benchmark to Hugging Face
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout canonical sensory-impact-score-datasets monorepo
+        uses: actions/checkout@v4
+        with:
+          repository: spacelabdevteam-hub/sensory-impact-score-datasets
+          path: sis-repo
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate all 5 cities + Global Benchmark before upload
+        working-directory: sis-repo
+        run: |
+          python cities/01_rome/validate_rome_dataset.py
+          python cities/02_paris/validate_paris_dataset.py
+          python cities/03_london/validate_london_dataset.py
+          python cities/04_cdmx/validate_cdmx_dataset.py
+          python cities/05_new_york/validate_new_york_dataset.py
+          python global/validate_global_dataset.py
+      - name: Install huggingface_hub
+        run: python -m pip install --quiet huggingface_hub
+      - name: Publish all 6 datasets to Hugging Face Hub
+        working-directory: sis-repo
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          SIS_REPO_ROOT: .
+        run: python scripts/sync_sis_to_hf.py
