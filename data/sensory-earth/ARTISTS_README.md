@@ -36,8 +36,8 @@ configs:
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural index of local artists, canonical musical families/subgenres (`genres.json` v3.0), and decades linked to **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories published:** `8 / 218` (automated daily alphabetical drip — strictly 1 country/day + retrospective reconciliation)
-- **Entries indexed:** `48`
+- **Territories published:** `9 / 218` (automated daily alphabetical drip — strictly 1 country/day + retrospective reconciliation)
+- **Entries indexed:** `56`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** `https://space-journey-engine.spacelab-mcp.workers.dev/mcp` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
 - **Academic Benchmark DOI:** [CERN Zenodo `10.5281/zenodo.22756473`](https://doi.org/10.5281/zenodo.22756473)
@@ -56,6 +56,7 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural
 | `AO` | Angola / Angola | 5 | Aline Frazão, Bonga (Bonga Kuenda), Lourdes Van-Dúnem | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=AO&source=music) |
 | `AQ` | Antarctica / Antártida | 5 | Andrea Polli, Cheryl E. Leonard, Douglas Quin | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=AQ&source=music) |
 | `AG` | Antigua & Barbuda / Antigua y Barbuda | 5 | Burning Flames, Claudette Peters, King Short Shirt (Sir McLean Emanuel) | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=AG&source=music) |
+| `AR` | Argentina / Argentina | 8 | Andrés Calamaro, Astor Piazzolla, Atahualpa Yupanqui | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=AR&source=music) |
 
 ## 🔗 Connected Space Journey Open-Data Ecosystem
 
