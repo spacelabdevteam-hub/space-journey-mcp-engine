@@ -34,8 +34,8 @@ configs:
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural index of world radio stations curated for **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories published:** `9 / 218` (automated daily alphabetical drip — strictly 1 country/day + retrospective updates)
-- **Verified radio stations indexed:** `70`
+- **Territories published:** `10 / 218` (automated daily alphabetical drip — strictly 1 country/day + retrospective updates)
+- **Verified radio stations indexed:** `78`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** `https://space-journey-engine.spacelab-mcp.workers.dev/mcp` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
 - **Academic Benchmark DOI:** [CERN Zenodo `10.5281/zenodo.22756473`](https://doi.org/10.5281/zenodo.22756473)
@@ -54,6 +54,7 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural
 | `AQ` | Antarctica / Antártida | 8 | Gachi Station (Ukrainian playlist) #1, Gachi Station #1, Gachi Station #2 | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AQ&source=radio) |
 | `AG` | Antigua & Barbuda / Antigua y Barbuda | 6 | Antigua Observer Radio 91.1 St. John's, Caribbean Radio Lighthouse, Flava FM 100.7 | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AG&source=radio) |
 | `AR` | Argentina / Argentina | 8 | Aspen 102.3, El Destape Radio, Futurock FM | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AR&source=radio) |
+| `AM` | Armenia / Armenia | 8 | Armenian Bible Study Radio, Armenian Christian Radio - Bashde Radio, Armenian Gospel Radio | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AM&source=radio) |
 
 ## 🔗 Connected Space Journey Open-Data Ecosystem
 
