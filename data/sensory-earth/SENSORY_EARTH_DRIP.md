@@ -2,9 +2,9 @@
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`) cultural index of world radio stations and local musical heritage linked to [Sensory Earth 3D](https://spacejourney.app/earth/). Raw stream URLs and third-party media IDs are intentionally excluded.
 
-- **Territories unlocked:** 10 / 218 (strictly 1 country/day + retrospective sync)
-- **Curated radio stations indexed:** 78 ([Hugging Face: spacejourney/sensory-earth-radios](https://huggingface.co/datasets/spacejourney/sensory-earth-radios))
-- **Local artists & works indexed:** 62 ([Hugging Face: spacejourney/sensory-earth-local-artists](https://huggingface.co/datasets/spacejourney/sensory-earth-local-artists))
+- **Territories unlocked:** 11 / 218 (strictly 1 country/day + retrospective sync)
+- **Curated radio stations indexed:** 86 ([Hugging Face: spacejourney/sensory-earth-radios](https://huggingface.co/datasets/spacejourney/sensory-earth-radios))
+- **Local artists & works indexed:** 68 ([Hugging Face: spacejourney/sensory-earth-local-artists](https://huggingface.co/datasets/spacejourney/sensory-earth-local-artists))
 - **License:** `CC-BY-4.0`
 
 | ISO | Territory (EN / ES) | Radios | Artists | Sensory Earth Portal |
@@ -19,3 +19,4 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`) cultural index of wo
 | `AG` | Antigua & Barbuda / Antigua y Barbuda | 6 | 5 | [Explore Antigua & Barbuda](https://spacejourney.app/earth/?country=AG&source=radio) |
 | `AR` | Argentina / Argentina | 8 | 8 | [Explore Argentina](https://spacejourney.app/earth/?country=AR&source=radio) |
 | `AM` | Armenia / Armenia | 8 | 6 | [Explore Armenia](https://spacejourney.app/earth/?country=AM&source=radio) |
+| `AW` | Aruba / Aruba | 8 | 6 | [Explore Aruba](https://spacejourney.app/earth/?country=AW&source=radio) |
