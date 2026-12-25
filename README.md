@@ -173,3 +173,13 @@ Repository tests do not deploy the Worker or alter production WordPress.
 
 M8ven assesses code, execution and adoption independently. Passing this suite
 is evidence for verification, not a promise of a particular trust score.
+
+---
+
+## 🆕 Release `v2.1.0`, Live Gradio 5 MCP Space & Community
+
+- **Latest Release:** [v2.1.0 — Autonomous 218-Territory Drip, SIS v2.0 Sync & Gradio 5 MCP Space](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine/releases/tag/v2.1.0)
+- **Live Gradio 5 Native MCP Space:** [spacejourney/sensory-earth-mcp](https://huggingface.co/spaces/spacejourney/sensory-earth-mcp)
+- **Community & Show-and-Tell:** [GitHub Discussions](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine/discussions)
+- **Official Hugging Face Collection (13 Assets):** [Open Acoustic Telemetry & Contemplative AI Standards](https://huggingface.co/collections/spacejourney/open-acoustic-telemetry-and-contemplative-ai-standards-6af1e2d1b0f697cba8c107c4)
+- **Companion Repos:** [sensory-impact-score-datasets (v2.0.0)](https://github.com/spacelabdevteam-hub/sensory-impact-score-datasets) · [cultural-grounding-benchmark (v0.1.0)](https://github.com/spacelabdevteam-hub/cultural-grounding-benchmark)
