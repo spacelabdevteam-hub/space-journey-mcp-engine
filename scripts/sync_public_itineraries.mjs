@@ -28,6 +28,19 @@ const PLANNER_PATHS = {
   pt: '/pt-br/planejador-de-viagens/'
 };
 
+const EXCLUDED_TEST_TOKENS = new Set([
+  'sj-paris-3d',
+  'sj-londres-3d',
+  'sj-cdmx-3d',
+  'sj-1a0c9447',
+  'sj-92cce74b',
+  'sj-6b83cf51',
+  'sj-4abf6c3f',
+  'sj-6327ccd9'
+]);
+
+const PLACEHOLDER_RE = /(templo o parque en |santuario de luz y belleza matutina|\ufffd)/i;
+
 function cleanText(value, maxLen = 280) {
   return String(value || '')
     .replace(/<[^>]*>/g, ' ')
@@ -91,8 +104,12 @@ async function main() {
   for (const raw of rawList) {
     if (!raw || typeof raw !== 'object') continue;
     const token = String(raw.share_token || '').trim();
-    if (!/^[a-zA-Z0-9_-]{3,100}$/.test(token) || seenTokens.has(token)) continue;
+    if (!/^[a-zA-Z0-9_-]{3,100}$/.test(token) || seenTokens.has(token) || EXCLUDED_TEST_TOKENS.has(token)) continue;
     seenTokens.add(token);
+
+    const rawTitle = String(raw.title || '');
+    const rawBlob = rawTitle + ' ' + JSON.stringify(raw.days || []);
+    if (PLACEHOLDER_RE.test(rawBlob)) continue;
 
     const primaryDestination = cleanText(raw.city || raw.destination, 80);
     const title = cleanText(raw.title || `Ruta ${primaryDestination}`, 160);
@@ -102,6 +119,7 @@ async function main() {
     const sourceChannel = cleanText(raw.source || 'sync_trip', 40) || 'sync_trip';
     const rawDays = Array.isArray(raw.days) ? raw.days : [];
 
+    // Exclude Day 0 preparations/logistics cards from curated itinerary stops
     const structuredDays = [];
     let totalStops = 0;
     for (const d of rawDays) {
@@ -130,8 +148,13 @@ async function main() {
     }
 
     const durationDays = Math.max(1, Math.min(14, structuredDays.length || 1));
-    const sisScore = Number.isFinite(Number(raw.sisScore)) ? Number(raw.sisScore) : 9.2;
-    const avgDb = Number.isFinite(Number(raw.avgDecibels)) ? Number(raw.avgDecibels) : 38.0;
+    const isWpDefaultPlaceholder = Number(raw.sisScore) === 9.2 && Number(raw.avgDecibels) === 38;
+    const sisScore = !isWpDefaultPlaceholder && raw.sisScore !== null && raw.sisScore !== undefined && Number.isFinite(Number(raw.sisScore)) && Number(raw.sisScore) > 0
+      ? Number(raw.sisScore)
+      : null;
+    const avgDb = !isWpDefaultPlaceholder && raw.avgDecibels !== null && raw.avgDecibels !== undefined && Number.isFinite(Number(raw.avgDecibels)) && Number(raw.avgDecibels) > 0
+      ? Number(raw.avgDecibels)
+      : null;
     const topStopNames = structuredDays
       .flatMap((d) => d.stops.map((s) => s.title))
       .slice(0, 4)
@@ -174,12 +197,15 @@ async function main() {
     });
   }
 
+  // Deterministic sort by record_id so diffs only trigger on actual additions/updates
   records.sort((a, b) => a.record_id.localeCompare(b.record_id));
   fs.mkdirSync(DATA_DIR, { recursive: true });
 
+  // 1. JSONL (Hugging Face primary dataset file)
   const jsonl = records.map((r) => JSON.stringify(r)).join('\n') + '\n';
   fs.writeFileSync(path.join(DATA_DIR, 'public_itineraries.jsonl'), jsonl, 'utf8');
 
+  // 2. CSV (Hugging Face Viewer / spreadsheet compatibility, exact schema v2.0.0 columns)
   const csvHeader = [
     'record_id', 'schema_org_type', 'source_channel', 'title', 'primary_destination',
     'destinations', 'is_multi_destination', 'city_slug', 'language', 'duration_days',
@@ -192,12 +218,13 @@ async function main() {
       r.record_id, r.schema_org_type, r.source_channel, r.title, r.primary_destination,
       r.destinations.join(', '), r.is_multi_destination ? 'True' : 'False', r.city_slug, r.language,
       r.duration_days, r.total_curated_stops, r.pacing_profile, r.interests.join(', '),
-      r.sis_score.toFixed(1), r.avg_acoustic_db.toFixed(1), r.narrative_overview,
+      r.sis_score !== null ? r.sis_score.toFixed(1) : '', r.avg_acoustic_db !== null ? r.avg_acoustic_db.toFixed(1) : '', r.narrative_overview,
       r.public_itinerary_url, r.canonical_source_url, JSON.stringify(r.stops)
     ].map(csvCell).join(','));
   }
   fs.writeFileSync(path.join(DATA_DIR, 'public_itineraries.csv'), csvLines.join('\n') + '\n', 'utf8');
 
+  // 3. Manifest (deterministic, no volatile timestamp)
   const uniqueDestinations = [...new Set(records.map((r) => r.primary_destination))].sort((a, b) => a.localeCompare(b, 'en'));
   const manifest = {
     dataset: 'spacejourney/sensory-public-itineraries',
@@ -211,6 +238,7 @@ async function main() {
   };
   fs.writeFileSync(path.join(DATA_DIR, 'itineraries_manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
 
+  // 4. Clean Markdown index for GitHub & AEO/LLM citation
   const byDest = [...records].sort((a, b) =>
     a.primary_destination.localeCompare(b.primary_destination, 'en') || a.record_id.localeCompare(b.record_id)
   );
