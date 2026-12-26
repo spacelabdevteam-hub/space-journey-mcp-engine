@@ -1,16 +1,12 @@
-# Security policy
+# Security Policy
 
-Report vulnerabilities privately through GitHub Security Advisories. Do not include credentials or traveler data in public issues.
+## Supported Versions
+The live production Cloudflare Worker deployment (`https://space-journey-engine.spacelab-mcp.workers.dev/mcp`) and the latest tagged release on `main` (`v2.1.0`) receive active security maintenance.
 
-## Deployment credentials
+## Zero-Secret & Privacy Guarantees
+- This repository contains **zero hardcoded credentials, API keys, or user PII**.
+- All public open-data pipelines follow Space Journey's **Asymmetric Open Commons** standard: no raw private user data, no authentication tokens, and no third-party raw stream URLs are exposed in public datasets.
+- Continuous automated verification is monitored via **M8ven Trust Index** (`Code Verified`, `Sandbox Verified`, `Live Monitored`).
 
-The WordPress synchronization credential may be provisioned as `SPACE_JOURNEY_SYNC_TOKEN` (or legacy alias `SJ_SYNC_TOKEN`) as a Cloudflare Worker secret binding or a Python environment variable. It is strictly pinned and only transmitted over TLS to the first-party endpoint `https://spacejourney.app/wp-json/sj/v1/sync-trip`.
-
-Without this credential, the server fails closed and does not publish routes. No secret should ever be placed in source code, client arguments, logs, or test fixtures. Rotate synchronization credentials before production deployment.
-
-## Verification & Rate Limiting
-
-- **Zero-Trust Network Pinning**: External network calls are strictly restricted to verified first-party endpoints (`spacejourney.app`) and trusted public CDNs/APIs.
-- **Rate Limiting**: Built-in sliding-window rate limiting (120 requests/minute per IP) with standard `RateLimit-*` and `X-RateLimit-*` response headers.
-- **Test Integrity**: Test suites run completely offline with mocked networks and do not reach live endpoints.
-- **MCP Protocol Conformance**: 100% compliant with the MCP 2024-11-05 Streamable HTTP and stdio specifications, with full annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) across all tools.
+## Reporting a Vulnerability
+If you discover a security vulnerability in the MCP server, workflow pipelines, or schemas, please email **spacelab.devteam@gmail.com** with a clear reproduction description. We acknowledge reports within 48 hours and prioritize verified fixes immediately.
