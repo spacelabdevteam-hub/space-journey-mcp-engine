@@ -2,9 +2,9 @@
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`) cultural index of world radio stations and local musical heritage linked to [Sensory Earth 3D](https://spacejourney.app/earth/). Raw stream URLs and third-party media IDs are intentionally excluded.
 
-- **Territories unlocked:** 11 / 218 (strictly 1 country/day + retrospective sync)
-- **Curated radio stations indexed:** 86 ([Hugging Face: spacejourney/sensory-earth-radios](https://huggingface.co/datasets/spacejourney/sensory-earth-radios))
-- **Local artists & works indexed:** 68 ([Hugging Face: spacejourney/sensory-earth-local-artists](https://huggingface.co/datasets/spacejourney/sensory-earth-local-artists))
+- **Territories unlocked:** 12 / 218 (strictly 1 country/day + retrospective sync)
+- **Curated radio stations indexed:** 87 ([Hugging Face: spacejourney/sensory-earth-radios](https://huggingface.co/datasets/spacejourney/sensory-earth-radios))
+- **Local artists & works indexed:** 76 ([Hugging Face: spacejourney/sensory-earth-local-artists](https://huggingface.co/datasets/spacejourney/sensory-earth-local-artists))
 - **License:** `CC-BY-4.0`
 
 | ISO | Territory (EN / ES) | Radios | Artists | Sensory Earth Portal |
@@ -12,7 +12,7 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`) cultural index of wo
 | `AF` | Afghanistan / Afganistán | 8 | 7 | [Explore Afghanistan](https://spacejourney.app/earth/?country=AF&source=radio) |
 | `AL` | Albania / Albania | 8 | 8 | [Explore Albania](https://spacejourney.app/earth/?country=AL&source=radio) |
 | `DZ` | Algeria / Argelia | 8 | 8 | [Explore Algeria](https://spacejourney.app/earth/?country=DZ&source=radio) |
-| `AS` | American Samoa / Samoa Americana | 8 | 5 | [Explore American Samoa](https://spacejourney.app/earth/?country=AS&source=radio) |
+| `AS` | American Samoa / Samoa Americana | 1 | 5 | [Explore American Samoa](https://spacejourney.app/earth/?country=AS&source=radio) |
 | `AD` | Andorra / Andorra | 8 | 5 | [Explore Andorra](https://spacejourney.app/earth/?country=AD&source=radio) |
 | `AO` | Angola / Angola | 8 | 5 | [Explore Angola](https://spacejourney.app/earth/?country=AO&source=radio) |
 | `AQ` | Antarctica / Antártida | 8 | 5 | [Explore Antarctica](https://spacejourney.app/earth/?country=AQ&source=radio) |
@@ -20,3 +20,4 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`) cultural index of wo
 | `AR` | Argentina / Argentina | 8 | 8 | [Explore Argentina](https://spacejourney.app/earth/?country=AR&source=radio) |
 | `AM` | Armenia / Armenia | 8 | 6 | [Explore Armenia](https://spacejourney.app/earth/?country=AM&source=radio) |
 | `AW` | Aruba / Aruba | 8 | 6 | [Explore Aruba](https://spacejourney.app/earth/?country=AW&source=radio) |
+| `AU` | Australia / Australia | 8 | 8 | [Explore Australia](https://spacejourney.app/earth/?country=AU&source=radio) |
