@@ -26,7 +26,29 @@ const HERITAGE_SEED_PATH = path.join(__dirname, 'cultural_heritage_seed.json');
 const OPEN_DATA_URL = 'https://space-journey-engine.spacelab-mcp.workers.dev/open-data/sensory-earth';
 const RADIO_HOSTS = ['https://de1.api.radio-browser.info', 'https://de2.api.radio-browser.info'];
 const MCP_ENDPOINT = 'https://space-journey-engine.spacelab-mcp.workers.dev/mcp';
-const ZENODO_DOI = '10.5281/zenodo.22756473';
+const RELATED_METHODOLOGY_DOI = '10.5281/zenodo.22756473';
+const ARAB_COUNTRIES = new Set(['SA', 'EG', 'AE', 'QA', 'KW', 'BH', 'OM', 'JO', 'LB', 'SY', 'IQ', 'YE', 'MA', 'DZ', 'TN', 'LY', 'SD', 'MR', 'SO', 'DJ', 'PS']);
+const QURAN_SPAM_RE = /(abdulbasit|abdulsamad|mishary|sudais|alafasy|al-afasy|shuraim|reciter|tilawat|qari|holy quran|qur'?an|koran|mp3islam|qurancentral|islamweb|quranic|surah)/i;
+const GLOBAL_NOISE_STATION_RE = /(181\.fm|xmas365|santa'?s radio|christmas classics|soundofhope\.org|希望之声|planetradio\.de|rockfm\.com\.tr|fm106\.com|fox news)/i;
+const SMALL_TERRITORY_MISMATCH_STATES = /(buckinghamshire|wisconsin|california|texas|florida|new york|london|berlin|istanbul)/i;
+
+function isMislabeledOrNoiseStation(st, iso) {
+  const code = String(iso || '').toUpperCase();
+  const name = String(st?.name || '');
+  const url = String(st?.url_resolved || st?.url || st?.homepage || '');
+  const state = String(st?.state || '');
+  const lang = String(st?.language || '').toLowerCase();
+  const combined = `${name} ${url}`;
+  if (!ARAB_COUNTRIES.has(code) && QURAN_SPAM_RE.test(combined)) return true;
+  if (GLOBAL_NOISE_STATION_RE.test(combined)) return true;
+  if (code === 'AS') {
+    if (SMALL_TERRITORY_MISMATCH_STATES.test(state)) return true;
+    if (lang && !/(english|samoan|polynesian|pacific)/i.test(lang)) return true;
+    if (/\.(de|tr|ru|cn|uk|fr|es)\b/i.test(url)) return true;
+    if (/national public radio/i.test(name) && !/samoa|pago/i.test(combined)) return true;
+  }
+  return false;
+}
 
 const SUPPORTED_LANGS = ['es', 'en', 'pt', 'de', 'tr', 'it', 'zh'];
 const DISPLAY_NAMES = Object.fromEntries(
@@ -89,6 +111,7 @@ async function fetchCountryRadios(iso, centroids) {
   const out = [];
   for (const st of rawStations) {
     if (!st || typeof st !== 'object') continue;
+    if (isMislabeledOrNoiseStation(st, iso)) continue;
     const stationName = cleanText(st.name, 120);
     if (!stationName) continue;
     const normKey = stationName.toLowerCase();
@@ -96,7 +119,8 @@ async function fetchCountryRadios(iso, centroids) {
     seenNames.add(normKey);
 
     const tags = cleanText(st.tags, 160).split(',').map((t) => t.trim()).filter(Boolean).slice(0, 6);
-    const lang = cleanText(st.language, 60) || 'local';
+    const rawLang = cleanText(st.language, 60);
+    const lang = rawLang && rawLang.toLowerCase() !== 'local' ? rawLang : null;
     const vibe = /classic|ambient|jazz|chill|lounge|acoustic|folk/i.test(tags.join(' '))
       ? 'calm'
       : /traditional|roots|cultural|heritage|world/i.test(tags.join(' '))
@@ -124,7 +148,7 @@ async function fetchCountryRadios(iso, centroids) {
       canonical_earth_url: `https://spacejourney.app/earth/?country=${encodeURIComponent(iso)}&source=radio`,
       space_journey_portal: 'https://spacejourney.app',
       mcp_endpoint: MCP_ENDPOINT,
-      citation_doi: ZENODO_DOI,
+      citation_doi: null,
       license: 'CC-BY-4.0'
     });
     if (out.length >= 8) break;
@@ -176,7 +200,7 @@ function collectArtistsForCountries(publishedSet, centroids, iconicData, contemp
       canonical_earth_url: `https://spacejourney.app/earth/?country=${encodeURIComponent(code)}&source=music`,
       space_journey_portal: 'https://spacejourney.app',
       mcp_endpoint: MCP_ENDPOINT,
-      citation_doi: ZENODO_DOI,
+      citation_doi: null,
       license: 'CC-BY-4.0'
     });
   };
@@ -223,7 +247,7 @@ function collectArtistsForCountries(publishedSet, centroids, iconicData, contemp
         canonical_earth_url: `https://spacejourney.app/earth/?country=${encodeURIComponent(code)}&source=music`,
         space_journey_portal: 'https://spacejourney.app',
         mcp_endpoint: MCP_ENDPOINT,
-        citation_doi: ZENODO_DOI,
+        citation_doi: null,
         license: 'CC-BY-4.0'
       });
     }
@@ -290,7 +314,7 @@ Open, 7-language (\`es\`, \`en\`, \`pt\`, \`de\`, \`tr\`, \`it\`, \`zh\`), geosp
 - **Verified radio stations indexed:** \`${allRadios.length}\`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** \`${MCP_ENDPOINT}\` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
-- **Academic Benchmark DOI:** [CERN Zenodo \`${ZENODO_DOI}\`](https://doi.org/${ZENODO_DOI})
+- **Related SIS Methodology DOI:** [CERN Zenodo \`${RELATED_METHODOLOGY_DOI}\`](https://doi.org/${RELATED_METHODOLOGY_DOI}) *(Rome SIS pilot study; dedicated Sensory Earth DOI pending)*
 - **Asymmetric Open Commons:** Raw stream URLs (HLS/MP3/Icecast) are intentionally excluded.
 
 ## 🌍 Indexed Territories & Highlighted Radio Stations
@@ -405,7 +429,7 @@ Open, 7-language (\`es\`, \`en\`, \`pt\`, \`de\`, \`tr\`, \`it\`, \`zh\`), geosp
 - **Entries indexed:** \`${allArtists.length}\`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** \`${MCP_ENDPOINT}\` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
-- **Academic Benchmark DOI:** [CERN Zenodo \`${ZENODO_DOI}\`](https://doi.org/${ZENODO_DOI})
+- **Related SIS Methodology DOI:** [CERN Zenodo \`${RELATED_METHODOLOGY_DOI}\`](https://doi.org/${RELATED_METHODOLOGY_DOI}) *(Rome SIS pilot study; dedicated Sensory Earth DOI pending)*
 - **Asymmetric Open Commons:** Raw third-party media IDs and external streaming links are intentionally excluded.
 - **Cultural Preservation & Human Rights Commitment:** In territories facing restrictions on artistic freedom, gender equality, or minority heritage (including Afghanistan), Space Journey intentionally prioritizes and preserves women's voices, endangered folk traditions, and exiled musicians as living cultural memory.
 
@@ -505,7 +529,14 @@ async function main() {
   state.published_countries = [...publishedSet].sort((a, b) => countryNames(a).en.localeCompare(countryNames(b).en, 'en') || a.localeCompare(b));
   state.total_territories = allIsoCodes.length;
 
-  const existingRadios = readExistingJsonl(RADIOS_JSONL).filter((r) => r.schema_org_type === 'RadioStation' && r.country_name_zh);
+  const existingRadios = readExistingJsonl(RADIOS_JSONL)
+    .filter((r) => r.schema_org_type === 'RadioStation' && r.country_name_zh)
+    .filter((r) => !isMislabeledOrNoiseStation({ name: r.station_name, language: r.broadcast_language }, r.country_iso))
+    .map((r) => ({
+      ...r,
+      broadcast_language: r.broadcast_language && String(r.broadcast_language).toLowerCase() !== 'local' ? r.broadcast_language : null,
+      citation_doi: r.citation_doi === RELATED_METHODOLOGY_DOI ? null : (r.citation_doi || null)
+    }));
   const radiosById = new Map(existingRadios.map((r) => [r.record_id, r]));
   const countriesToFetchRadios = new Set();
   if (newlyUnlockedIso) countriesToFetchRadios.add(newlyUnlockedIso);
