@@ -3,7 +3,7 @@
 Open, privacy-safe index of public contemplative itineraries published on [spacejourney.app](https://spacejourney.app) via MCP (ChatGPT & Claude), Juno AI, WhatsApp Concierge, and the Space Journey Trip Planner.
 
 - **Canonical Hugging Face Dataset:** [spacejourney/sensory-public-itineraries](https://huggingface.co/datasets/spacejourney/sensory-public-itineraries)
-- **Total verified public routes:** 168 across 31 destinations
+- **Total verified public routes:** 159 across 27 destinations
 - **License:** `CC-BY-4.0` (public route metadata only; zero personal data or private profiles)
 
 | Destination | Days | Stops | Lang | Public Itinerary |
@@ -35,12 +35,10 @@ Open, privacy-safe index of public contemplative itineraries published on [space
 | CDMX | 4 | 13 | `es` | [Ruta CDMX (sj-839e22c1)](https://spacejourney.app/ruta/?trip=sj-839e22c1) |
 | CDMX | 4 | 11 | `es` | [Mi nueva expedición por CDMX](https://spacejourney.app/ruta/?trip=sj-c4f966ca) |
 | CDMX | 4 | 11 | `es` | [Mi nueva expedición por CDMX](https://spacejourney.app/ruta/?trip=sj-4092fe77) |
-| Ciudad de M xico | 2 | 3 | `es` | [Expedici n Contemplativa por Ciudad de M xico](https://spacejourney.app/ruta/?trip=sj-92cce74b) |
 | Ciudad de México | 3 | 6 | `es` | [Ruta Ciudad de México (sj-06fef8ee)](https://spacejourney.app/ruta/?trip=sj-06fef8ee) |
 | Ciudad de México | 4 | 13 | `es` | [Ruta Ciudad de México (sj-9706e5bb)](https://spacejourney.app/ruta/?trip=sj-9706e5bb) |
 | Ciudad de México | 3 | 5 | `es` | [Ruta Ciudad de México – Space Journey](https://spacejourney.app/ruta/?trip=sj-cdmx-fintech-01) |
 | Ciudad de México | 4 | 13 | `es` | [Ruta Ciudad de México (sj-d934e5aa)](https://spacejourney.app/ruta/?trip=sj-d934e5aa) |
-| Ciudad de México | 3 | 6 | `es` | [Ruta Ciudad de México – Space Journey](https://spacejourney.app/ruta/?trip=sj-cdmx-3d) |
 | Ciudad de México | 4 | 13 | `es` | [Ruta Ciudad de México (sj-1106e4b0)](https://spacejourney.app/ruta/?trip=sj-1106e4b0) |
 | Ciudad de México | 4 | 13 | `es` | [Ruta Ciudad de México (sj-a6b3ebe6)](https://spacejourney.app/ruta/?trip=sj-a6b3ebe6) |
 | Colombia (Bogotá, Villa de Leyva & Barichara) | 3 | 6 | `en` | [Ruta Colombia (Bogotá, Villa de Leyva & Barichara) – Space Journey](https://spacejourney.app/en/my-travel-route/?trip=sj-colombia-serene-01) |
@@ -69,7 +67,6 @@ Open, privacy-safe index of public contemplative itineraries published on [space
 | London | 3 | 6 | `es` | [Londres Contemplativo · 3 Días de Jardines, Historia y Pausas Serenas](https://spacejourney.app/ruta/?trip=sj-6ae05091) |
 | London | 6 | 17 | `pt` | [Ruta London (sj-b5bf4342)](https://spacejourney.app/pt-br/minha-rota-de-viagem/?trip=sj-b5bf4342) |
 | Londres | 1 | 1 | `pt` | [Ruta Londres – Space Journey](https://spacejourney.app/pt-br/minha-rota-de-viagem/?trip=sj-testlive01) |
-| Londres | 3 | 6 | `es` | [Ruta Londres – Space Journey](https://spacejourney.app/ruta/?trip=sj-londres-3d) |
 | Madrid | 1 | 1 | `es` | [Fin de Semana Consciente en Madrid](https://spacejourney.app/ruta/?trip=sj-62311adf) |
 | Mexico City | 7 | 14 | `es` | [Expedición Sensorial y Contemplativa por Mexico City](https://spacejourney.app/ruta/?trip=sj-c962c103) |
 | Mexico City | 7 | 14 | `es` | [Expedición Sensorial y Contemplativa por Mexico City](https://spacejourney.app/ruta/?trip=sj-c11ea2d0) |
@@ -88,18 +85,15 @@ Open, privacy-safe index of public contemplative itineraries published on [space
 | Paris | 5 | 15 | `es` | [Ruta Paris (sj-a4da9c15)](https://spacejourney.app/ruta/?trip=sj-a4da9c15) |
 | Paris | 3 | 6 | `es` | [Expedición Sensorial y Contemplativa por París](https://spacejourney.app/ruta/?trip=sj-7a0f38fc) |
 | Paris | 5 | 15 | `es` | [Ruta Paris (sj-734d67dd)](https://spacejourney.app/ruta/?trip=sj-734d67dd) |
-| Paris | 2 | 3 | `es` | [Expedici n Contemplativa por Paris](https://spacejourney.app/ruta/?trip=sj-6b83cf51) |
 | Paris | 2 | 4 | `en` | [Sensory & Contemplative Journey in Paris](https://spacejourney.app/en/my-travel-route/?trip=sj-25178374) |
 | Paris | 1 | 1 | `en` | [Sensory & Contemplative Journey in Paris](https://spacejourney.app/en/my-travel-route/?trip=sj-cc99b978) |
 | Paris | 4 | 11 | `es` | [Mi nueva expedición por Paris](https://spacejourney.app/ruta/?trip=sj-78572488) |
 | Paris | 3 | 9 | `es` | [Memorable Journey in Paris](https://spacejourney.app/ruta/?trip=sj-d692e214) |
-| Paris | 1 | 1 | `es` | [Expedición Sensorial y Contemplativa por París](https://spacejourney.app/ruta/?trip=sj-6327ccd9) |
 | Paris | 1 | 1 | `en` | [Sensory & Contemplative Journey in Paris](https://spacejourney.app/en/my-travel-route/?trip=sj-a3460390) |
 | Paris | 4 | 11 | `es` | [Mi nueva expedición por Paris](https://spacejourney.app/ruta/?trip=sj-2c9e0f22) |
 | Paris | 2 | 4 | `en` | [Sensory & Contemplative Journey in Paris](https://spacejourney.app/en/my-travel-route/?trip=sj-ef8e38f9) |
 | Paris | 2 | 4 | `en` | [Sensory & Contemplative Journey in Paris](https://spacejourney.app/en/my-travel-route/?trip=sj-2f650887) |
 | Paris | 4 | 13 | `pt` | [Ruta Paris (sj-020026a2)](https://spacejourney.app/pt-br/minha-rota-de-viagem/?trip=sj-020026a2) |
-| París | 3 | 6 | `es` | [Ruta París – Space Journey](https://spacejourney.app/ruta/?trip=sj-paris-3d) |
 | Roma | 4 | 13 | `en` | [Ruta Roma (sj-4f916d61)](https://spacejourney.app/en/my-travel-route/?trip=sj-4f916d61) |
 | Roma | 4 | 13 | `es` | [Ruta Roma (sj-a1de68ec)](https://spacejourney.app/ruta/?trip=sj-a1de68ec) |
 | Roma | 4 | 13 | `en` | [Ruta Roma (sj-8919d156)](https://spacejourney.app/en/my-travel-route/?trip=sj-8919d156) |
@@ -118,7 +112,6 @@ Open, privacy-safe index of public contemplative itineraries published on [space
 | Roma | 3 | 9 | `es` | [Mi nueva expedición por Roma](https://spacejourney.app/ruta/?trip=sj-cb0c6005) |
 | Roma | 4 | 13 | `es` | [Ruta Roma (sj-74f436cc)](https://spacejourney.app/ruta/?trip=sj-74f436cc) |
 | Roma | 2 | 4 | `es` | [Ruta Roma (sj-7561e4d2)](https://spacejourney.app/ruta/?trip=sj-7561e4d2) |
-| Roma | 4 | 10 | `es` | [Expedição Memorável por Roma](https://spacejourney.app/ruta/?trip=sj-1a0c9447) |
 | Roma | 4 | 13 | `es` | [Ruta Roma (sj-6c4b2987)](https://spacejourney.app/ruta/?trip=sj-6c4b2987) |
 | Roma | 4 | 13 | `es` | [Ruta Roma (sj-e26e28bd)](https://spacejourney.app/ruta/?trip=sj-e26e28bd) |
 | Roma | 4 | 13 | `es` | [Ruta Roma (sj-1170a87a)](https://spacejourney.app/ruta/?trip=sj-1170a87a) |
@@ -156,8 +149,6 @@ Open, privacy-safe index of public contemplative itineraries published on [space
 | Rome | 4 | 13 | `en` | [Ruta Rome (sj-46ce0c38)](https://spacejourney.app/en/my-travel-route/?trip=sj-46ce0c38) |
 | Rome | 4 | 13 | `en` | [Ruta Rome (sj-9c3bab3b)](https://spacejourney.app/en/my-travel-route/?trip=sj-9c3bab3b) |
 | Shenzhen | 7 | 20 | `es` | [Shenzhen en 7 días: proveedores de tecnología, hardware y software](https://spacejourney.app/ruta/?trip=sj-juno-740c6aae-f21e-4671-961a-40fb48d2a171) |
-| Sydney | 1 | 1 | `en` | [Sensory & Contemplative Journey in Sydney](https://spacejourney.app/en/my-travel-route/?trip=sj-4abf6c3f) |
-| Tokio | 1 | 1 | `es` | [Expedición Sensorial y Contemplativa por Tokio](https://spacejourney.app/ruta/?trip=sj-ab88d3b4) |
 | Tokyo | 2 | 10 | `es` | [Ruta Tokyo – Space Journey](https://spacejourney.app/ruta/?trip=sj-e41f4c58) |
 | Tokyo | 2 | 10 | `es` | [Ruta Tokyo – Space Journey](https://spacejourney.app/ruta/?trip=sj-a7013634) |
 | Tokyo | 2 | 10 | `es` | [Ruta Tokyo – Space Journey](https://spacejourney.app/ruta/?trip=sj-2567971b) |
