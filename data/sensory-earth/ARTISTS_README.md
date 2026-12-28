@@ -36,8 +36,8 @@ configs:
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural index of local artists, canonical musical families/subgenres (`genres.json` v3.0), and decades linked to **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories published:** `13 / 218` (automated daily alphabetical drip — strictly 1 country/day + retrospective reconciliation)
-- **Entries indexed:** `82`
+- **Territories published:** `14 / 218` (automated daily alphabetical drip — strictly 1 country/day + retrospective reconciliation)
+- **Entries indexed:** `88`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** `https://space-journey-engine.spacelab-mcp.workers.dev/mcp` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
 - **Related SIS Methodology DOI:** [CERN Zenodo `10.5281/zenodo.22756473`](https://doi.org/10.5281/zenodo.22756473) *(Rome SIS pilot study; dedicated Sensory Earth DOI pending)*
@@ -61,6 +61,7 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural
 | `AW` | Aruba / Aruba | 6 | Edjean Semeleer, Jeon, Padú del Caribe (Juan Chabaya Lampe) | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=AW&source=music) |
 | `AU` | Australia / Australia | 8 | Archie Roach, Emily Wurramara, Emma Donovan | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=AU&source=music) |
 | `AT` | Austria / Austria | 6 | Conchita Wurst, Franz Schubert, Kruder & Dorfmeister | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=AT&source=music) |
+| `AZ` | Azerbaijan / Azerbaiyán | 6 | Alim Qasimov & Fargana Qasimova, Aziza Mustafa Zadeh, Dihaj (Diana Hajiyeva) | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=AZ&source=music) |
 
 ## 🔗 Connected Space Journey Open-Data Ecosystem
 

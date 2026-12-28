@@ -34,8 +34,8 @@ configs:
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural index of world radio stations curated for **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories published:** `13 / 218` (automated daily alphabetical drip — strictly 1 country/day + retrospective updates)
-- **Verified radio stations indexed:** `95`
+- **Territories published:** `14 / 218` (automated daily alphabetical drip — strictly 1 country/day + retrospective updates)
+- **Verified radio stations indexed:** `103`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** `https://space-journey-engine.spacelab-mcp.workers.dev/mcp` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
 - **Related SIS Methodology DOI:** [CERN Zenodo `10.5281/zenodo.22756473`](https://doi.org/10.5281/zenodo.22756473) *(Rome SIS pilot study; dedicated Sensory Earth DOI pending)*
@@ -58,6 +58,7 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural
 | `AW` | Aruba / Aruba | 8 | AW Oranjestad, Canal90 FM, Fresh FM 1043 | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AW&source=radio) |
 | `AU` | Australia / Australia | 8 | 2GB - Sydney - 873 AM (MP3), 4BC - Brisbane - 882 AM (MP3), 80s 90s Super Pop Hits | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AU&source=radio) |
 | `AT` | Austria / Austria | 8 | Arabella wien, FM4 \| ORF \| HQ, Ö1 \| ORF \| HQ | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AT&source=radio) |
+| `AZ` | Azerbaijan / Azerbaiyán | 8 | Araz fm 103.3, AutoLife Azerbaijan, AutoLife Radio Azerbaijan | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AZ&source=radio) |
 
 ## 🔗 Connected Space Journey Open-Data Ecosystem
 
