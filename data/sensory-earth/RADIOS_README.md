@@ -34,8 +34,9 @@ configs:
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural index of world radio stations curated for **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories published:** `15 / 218` (automated daily alphabetical drip — strictly 1 country/day + retrospective updates)
-- **Verified radio stations indexed:** `111`
+- **Territories scheduled to date:** `15 / 218` (automated daily alphabetical drip — 1 territory per UTC day with automatic catch-up + retrospective updates)
+- **Territories with stations:** 14. Coordinates are territory centroids, not transmitter locations.
+- **Radio stations indexed:** `103`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** `https://space-journey-engine.spacelab-mcp.workers.dev/mcp` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
 - **Related SIS Methodology DOI:** [CERN Zenodo `10.5281/zenodo.22756473`](https://doi.org/10.5281/zenodo.22756473) *(Rome SIS pilot study; dedicated Sensory Earth DOI pending)*
@@ -51,7 +52,7 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural
 | `AS` | American Samoa / Samoa Americana | 1 | S1lhoutte - Rock FM | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AS&source=radio) |
 | `AD` | Andorra / Andorra | 8 | Antenna Web la Vella, Antenna Web Ransol, Flaix FM Andorra | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AD&source=radio) |
 | `AO` | Angola / Angola | 8 | Absolute country, AfriRádio, Ebnézer Rádio | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AO&source=radio) |
-| `AQ` | Antarctica / Antártida | 8 | Gachi Station (Ukrainian playlist) #1, Gachi Station #1, Gachi Station #2 | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AQ&source=radio) |
+| `AQ` | Antarctica / Antártida | 0 | Withheld pending independent verification | — |
 | `AG` | Antigua & Barbuda / Antigua y Barbuda | 6 | Antigua Observer Radio 91.1 St. John's, Caribbean Radio Lighthouse, Flava FM 100.7 | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AG&source=radio) |
 | `AR` | Argentina / Argentina | 8 | Aspen 102.3, El Destape Radio, Futurock FM | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AR&source=radio) |
 | `AM` | Armenia / Armenia | 8 | Armenian Bible Study Radio, Armenian Christian Radio - Bashde Radio, Armenian Gospel Radio | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AM&source=radio) |

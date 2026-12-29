@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {catchUp,eligibleRadio} from './sensory_schedule.mjs';
+const all=['AF','AL','DZ','AS','AD'];
+assert.deepEqual(catchUp(all,[],'2026-12-15'),['AF']);
+assert.deepEqual(catchUp(all,['AF'],'2026-12-18'),['AL','DZ','AS']);
+assert.deepEqual(catchUp(all,all.slice(0,4),'2026-12-18'),[]);
+assert.deepEqual(catchUp(all,all,'2027-01-05'),[]);
+assert.throws(()=>catchUp(all,['ZZ'],'2026-12-18'));
+assert.equal(eligibleRadio('AQ'),false);
+assert.equal(eligibleRadio('AS'),true);
+assert.equal(catchUp(Array.from({length:218},(_,i)=>i),[],'2027-01-01').length,18);

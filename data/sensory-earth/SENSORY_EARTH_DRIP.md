@@ -2,8 +2,8 @@
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`) cultural index of world radio stations and local musical heritage linked to [Sensory Earth 3D](https://spacejourney.app/earth/). Raw stream URLs and third-party media IDs are intentionally excluded.
 
-- **Territories unlocked:** 15 / 218 (strictly 1 country/day + retrospective sync)
-- **Curated radio stations indexed:** 111 ([Hugging Face: spacejourney/sensory-earth-radios](https://huggingface.co/datasets/spacejourney/sensory-earth-radios))
+- **Territories unlocked:** 15 / 218 (1 territory per UTC day with automatic catch-up + retrospective sync)
+- **Curated radio stations indexed:** 103 ([Hugging Face: spacejourney/sensory-earth-radios](https://huggingface.co/datasets/spacejourney/sensory-earth-radios))
 - **Local artists & works indexed:** 93 ([Hugging Face: spacejourney/sensory-earth-local-artists](https://huggingface.co/datasets/spacejourney/sensory-earth-local-artists))
 - **License:** `CC-BY-4.0`
 
@@ -15,7 +15,7 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`) cultural index of wo
 | `AS` | American Samoa / Samoa Americana | 1 | 5 | [Explore American Samoa](https://spacejourney.app/earth/?country=AS&source=radio) |
 | `AD` | Andorra / Andorra | 8 | 5 | [Explore Andorra](https://spacejourney.app/earth/?country=AD&source=radio) |
 | `AO` | Angola / Angola | 8 | 5 | [Explore Angola](https://spacejourney.app/earth/?country=AO&source=radio) |
-| `AQ` | Antarctica / Antártida | 8 | 5 | [Explore Antarctica](https://spacejourney.app/earth/?country=AQ&source=radio) |
+| `AQ` | Antarctica / Antártida | 0 | 5 | [Explore Antarctica](https://spacejourney.app/earth/?country=AQ&source=music) |
 | `AG` | Antigua & Barbuda / Antigua y Barbuda | 6 | 5 | [Explore Antigua & Barbuda](https://spacejourney.app/earth/?country=AG&source=radio) |
 | `AR` | Argentina / Argentina | 8 | 8 | [Explore Argentina](https://spacejourney.app/earth/?country=AR&source=radio) |
 | `AM` | Armenia / Armenia | 8 | 6 | [Explore Armenia](https://spacejourney.app/earth/?country=AM&source=radio) |

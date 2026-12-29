@@ -36,7 +36,7 @@ configs:
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural index of local artists, canonical musical families/subgenres (`genres.json` v3.0), and decades linked to **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories published:** `15 / 218` (automated daily alphabetical drip — strictly 1 country/day + retrospective reconciliation)
+- **Territories published:** `15 / 218` (automated daily alphabetical drip — 1 territory per UTC day with automatic catch-up + retrospective reconciliation)
 - **Entries indexed:** `93`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** `https://space-journey-engine.spacelab-mcp.workers.dev/mcp` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))

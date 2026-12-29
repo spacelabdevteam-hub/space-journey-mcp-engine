@@ -8,6 +8,7 @@
  * Zero external dependencies (Node.js 22+).
  */
 
+import {catchUp,eligibleRadio} from './sensory_schedule.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -270,8 +271,8 @@ function buildRadiosCard(state, allRadios) {
   const rows = countries.map((iso) => {
     const cn = countryNames(iso);
     const list = allRadios.filter((r) => r.country_iso === iso);
-    const sample = list.slice(0, 3).map((r) => r.station_name).join(', ') || 'Pending station refresh';
-    return `| \`${iso}\` | ${cn.en} / ${cn.es} | ${list.length} | ${sample.replace(/\|/g, '\\|')} | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=${iso}&source=radio) |`;
+    const sample = list.slice(0, 3).map((r) => r.station_name).join(', ') || (iso === 'AQ' ? 'Withheld pending independent verification' : 'Pending station refresh');
+    return `| \`${iso}\` | ${cn.en} / ${cn.es} | ${list.length} | ${sample.replace(/\|/g, '\\|')} | ${list.length ? '[Listen on Sensory Earth](https://spacejourney.app/earth/?country=' + iso + '&source=radio)' : '—'} |`;
   });
 
   return `---
@@ -310,8 +311,9 @@ configs:
 
 Open, 7-language (\`es\`, \`en\`, \`pt\`, \`de\`, \`tr\`, \`it\`, \`zh\`), geospatial cultural index of world radio stations curated for **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories published:** \`${countries.length} / ${state.total_territories}\` (automated daily alphabetical drip — strictly 1 country/day + retrospective updates)
-- **Verified radio stations indexed:** \`${allRadios.length}\`
+- **Territories scheduled to date:** \`${countries.length} / ${state.total_territories}\` (automated daily alphabetical drip — 1 territory per UTC day with automatic catch-up + retrospective updates)
+- **Territories with stations:** ${new Set(allRadios.map(r=>r.country_iso)).size}. Coordinates are territory centroids, not transmitter locations.
+- **Radio stations indexed:** \`${allRadios.length}\`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** \`${MCP_ENDPOINT}\` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
 - **Related SIS Methodology DOI:** [CERN Zenodo \`${RELATED_METHODOLOGY_DOI}\`](https://doi.org/${RELATED_METHODOLOGY_DOI}) *(Rome SIS pilot study; dedicated Sensory Earth DOI pending)*
@@ -425,7 +427,7 @@ configs:
 
 Open, 7-language (\`es\`, \`en\`, \`pt\`, \`de\`, \`tr\`, \`it\`, \`zh\`), geospatial cultural index of local artists, canonical musical families/subgenres (\`genres.json\` v3.0), and decades linked to **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories published:** \`${countries.length} / ${state.total_territories}\` (automated daily alphabetical drip — strictly 1 country/day + retrospective reconciliation)
+- **Territories published:** \`${countries.length} / ${state.total_territories}\` (automated daily alphabetical drip — 1 territory per UTC day with automatic catch-up + retrospective reconciliation)
 - **Entries indexed:** \`${allArtists.length}\`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** \`${MCP_ENDPOINT}\` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
@@ -515,22 +517,15 @@ async function main() {
   state.schema_version = '2.1.0';
 
   const publishedSet = new Set(state.published_countries || []);
-  let newlyUnlockedIso = null;
-
-  if (state.last_drip_date_utc !== todayUtc || publishedSet.size === 0) {
-    const nextIso = allIsoCodes.find((iso) => !publishedSet.has(iso));
-    if (nextIso) {
-      publishedSet.add(nextIso);
-      newlyUnlockedIso = nextIso;
-      state.last_drip_date_utc = todayUtc;
-    }
-  }
+  const unlocked = catchUp(allIsoCodes, [...publishedSet], todayUtc);
+  for (const iso of unlocked) publishedSet.add(iso);
+  if (unlocked.length) state.last_drip_date_utc = todayUtc;
 
   state.published_countries = [...publishedSet].sort((a, b) => countryNames(a).en.localeCompare(countryNames(b).en, 'en') || a.localeCompare(b));
   state.total_territories = allIsoCodes.length;
 
   const existingRadios = readExistingJsonl(RADIOS_JSONL)
-    .filter((r) => r.schema_org_type === 'RadioStation' && r.country_name_zh)
+    .filter((r) => eligibleRadio(r.country_iso) && r.schema_org_type === 'RadioStation' && r.country_name_zh)
     .filter((r) => !isMislabeledOrNoiseStation({ name: r.station_name, language: r.broadcast_language }, r.country_iso))
     .map((r) => ({
       ...r,
@@ -539,9 +534,10 @@ async function main() {
     }));
   const radiosById = new Map(existingRadios.map((r) => [r.record_id, r]));
   const countriesToFetchRadios = new Set();
-  if (newlyUnlockedIso) countriesToFetchRadios.add(newlyUnlockedIso);
+  for (const iso of unlocked.filter(eligibleRadio)) countriesToFetchRadios.add(iso);
   let healCount = 0;
   for (const iso of state.published_countries) {
+    if (!eligibleRadio(iso) || countriesToFetchRadios.has(iso)) continue;
     if (healCount >= 3) break;
     if (!existingRadios.some((r) => r.country_iso === iso)) {
       countriesToFetchRadios.add(iso);
@@ -574,7 +570,7 @@ async function main() {
     '',
     'Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`) cultural index of world radio stations and local musical heritage linked to [Sensory Earth 3D](https://spacejourney.app/earth/). Raw stream URLs and third-party media IDs are intentionally excluded.',
     '',
-    `- **Territories unlocked:** ${state.published_countries.length} / ${state.total_territories} (strictly 1 country/day + retrospective sync)`,
+    `- **Territories unlocked:** ${state.published_countries.length} / ${state.total_territories} (1 territory per UTC day with automatic catch-up + retrospective sync)`,
     `- **Curated radio stations indexed:** ${allRadios.length} ([Hugging Face: spacejourney/sensory-earth-radios](https://huggingface.co/datasets/spacejourney/sensory-earth-radios))`,
     `- **Local artists & works indexed:** ${allArtists.length} ([Hugging Face: spacejourney/sensory-earth-local-artists](https://huggingface.co/datasets/spacejourney/sensory-earth-local-artists))`,
     '- **License:** `CC-BY-4.0`',
@@ -585,7 +581,7 @@ async function main() {
       const cn = countryNames(iso);
       const rCount = allRadios.filter((r) => r.country_iso === iso).length;
       const aCount = allArtists.filter((a) => a.country_iso === iso).length;
-      return `| \`${iso}\` | ${cn.en} / ${cn.es} | ${rCount} | ${aCount} | [Explore ${cn.en}](https://spacejourney.app/earth/?country=${iso}&source=radio) |`;
+      return `| \`${iso}\` | ${cn.en} / ${cn.es} | ${rCount} | ${aCount} | [Explore ${cn.en}](https://spacejourney.app/earth/?country=${iso}&source=${iso==='AQ'?'music':'radio'}) |`;
     }),
     ''
   ].join('\n');

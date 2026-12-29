@@ -6,6 +6,10 @@ on:
     - cron: '17 14 * * *'
   workflow_dispatch:
 
+concurrency:
+  group: sensory-earth-drip
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -23,6 +27,8 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '22'
+
+      - run: node scripts/test_sensory_schedule.mjs
 
       - name: Run Sensory Earth daily drip & retrospective sync
         run: node scripts/sync_sensory_earth_drip.mjs
