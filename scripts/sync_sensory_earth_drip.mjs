@@ -307,6 +307,8 @@ configs:
         path: data/train.jsonl
 ---
 
+> **No Python required — listen & embed in 10 seconds:** [Sensory Earth Live MCP Space](https://huggingface.co/spaces/spacejourney/sensory-earth-mcp) · [Launch 3D Globe (\`spacejourney.app/earth/\`)](https://spacejourney.app/earth/) · [Open MCP & Local Skill (\`space-journey-mcp-engine\`)](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine)
+
 # 📻 Space Journey — Sensory Earth World Radios Cultural Index
 
 Open, 7-language (\`es\`, \`en\`, \`pt\`, \`de\`, \`tr\`, \`it\`, \`zh\`), geospatial cultural index of world radio stations curated for **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
@@ -422,6 +424,8 @@ configs:
       - split: train
         path: data/train.jsonl
 ---
+
+> **No Python required — explore & embed in 10 seconds:** [Sensory Earth Live MCP Space](https://huggingface.co/spaces/spacejourney/sensory-earth-mcp) · [Launch 3D Globe (\`spacejourney.app/earth/\`)](https://spacejourney.app/earth/) · [Open MCP & Local Skill (\`space-journey-mcp-engine\`)](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine)
 
 # 🎵 Space Journey — Sensory Earth Local Artists Cultural Index
 
