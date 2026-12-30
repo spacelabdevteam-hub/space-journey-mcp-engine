@@ -3,7 +3,7 @@
 Open, privacy-safe index of public contemplative itineraries published on [spacejourney.app](https://spacejourney.app) via MCP (ChatGPT & Claude), Juno AI, WhatsApp Concierge, and the Space Journey Trip Planner.
 
 - **Canonical Hugging Face Dataset:** [spacejourney/sensory-public-itineraries](https://huggingface.co/datasets/spacejourney/sensory-public-itineraries)
-- **Total verified public routes:** 159 across 27 destinations
+- **Total verified public routes:** 160 across 27 destinations
 - **License:** `CC-BY-4.0` (public route metadata only; zero personal data or private profiles)
 
 | Destination | Days | Stops | Lang | Public Itinerary |
@@ -147,6 +147,7 @@ Open, privacy-safe index of public contemplative itineraries published on [space
 | Rome | 4 | 13 | `es` | [Ruta Rome (sj-34c14afe)](https://spacejourney.app/ruta/?trip=sj-34c14afe) |
 | Rome | 4 | 13 | `en` | [Ruta Rome (sj-ca5f3e00)](https://spacejourney.app/en/my-travel-route/?trip=sj-ca5f3e00) |
 | Rome | 4 | 13 | `en` | [Ruta Rome (sj-46ce0c38)](https://spacejourney.app/en/my-travel-route/?trip=sj-46ce0c38) |
+| Rome | 3 | 6 | `es` | [Roma Contemplativa · 3 Días de Paz, Arte y Historia](https://spacejourney.app/ruta/?trip=sj-521eaebd) |
 | Rome | 4 | 13 | `en` | [Ruta Rome (sj-9c3bab3b)](https://spacejourney.app/en/my-travel-route/?trip=sj-9c3bab3b) |
 | Shenzhen | 7 | 20 | `es` | [Shenzhen en 7 días: proveedores de tecnología, hardware y software](https://spacejourney.app/ruta/?trip=sj-juno-740c6aae-f21e-4671-961a-40fb48d2a171) |
 | Tokyo | 2 | 10 | `es` | [Ruta Tokyo – Space Journey](https://spacejourney.app/ruta/?trip=sj-e41f4c58) |
