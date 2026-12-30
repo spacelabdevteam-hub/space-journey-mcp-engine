@@ -1,0 +1,18 @@
+{
+  "name": "space-journey-travel",
+  "displayName": "Space Journey — Contemplative Travel & Sensory MCP",
+  "version": "3.9.5",
+  "description": "Universal travel planning, low-crowd cultural sanctuaries, 227-country Sensory Earth audio portal, and verified public route publishing for travelers, hotels, guides, and agencies.",
+  "homepage": "https://spacejourney.app",
+  "repository": "https://github.com/spacelabdevteam-hub/space-journey-mcp-engine",
+  "license": "MIT",
+  "skills": [
+    ".agents/skills/space-journey-travel"
+  ],
+  "mcpServers": {
+    "space-journey-engine": {
+      "type": "http",
+      "url": "https://space-journey-engine.spacelab-mcp.workers.dev/mcp"
+    }
+  }
+}

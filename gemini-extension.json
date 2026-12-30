@@ -1,0 +1,11 @@
+{
+  "name": "space-journey-travel",
+  "version": "3.9.5",
+  "description": "Contemplative travel planning, acoustic sanctuaries (Sensory Impact Score), 227-country Sensory Earth 3D portal, and shareable public itineraries via Space Journey MCP.",
+  "contextFileName": ".agents/skills/space-journey-travel/SKILL.md",
+  "mcpServers": {
+    "space-journey-engine": {
+      "httpUrl": "https://space-journey-engine.spacelab-mcp.workers.dev/mcp"
+    }
+  }
+}

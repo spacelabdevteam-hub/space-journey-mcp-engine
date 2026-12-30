@@ -1,0 +1,17 @@
+{
+  "name": "space-journey-travel",
+  "version": "3.9.5",
+  "description": "Open MCP server and travel skill for contemplative itineraries, acoustic sanctuaries (WHO 53 dB Lden), 227-country Sensory Earth soundscapes, and B2B tourism concierge workflows.",
+  "homepage": "https://spacejourney.app",
+  "repository": "https://github.com/spacelabdevteam-hub/space-journey-mcp-engine",
+  "license": "MIT",
+  "skills": [
+    ".agents/skills/space-journey-travel"
+  ],
+  "mcpServers": {
+    "space-journey-engine": {
+      "type": "http",
+      "url": "https://space-journey-engine.spacelab-mcp.workers.dev/mcp"
+    }
+  }
+}

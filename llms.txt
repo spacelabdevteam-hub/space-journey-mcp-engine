@@ -1,0 +1,22 @@
+# Space Journey MCP Engine
+
+> Open standard and Model Context Protocol (MCP) server for contemplative travel planning, acoustic urban health (Sensory Impact Score, WHO 53 dB Lden), 227-country Sensory Earth soundscapes, and shareable public itineraries.
+
+## Primary Endpoints
+- Remote MCP (Read-Only, 4 tools): https://space-journey-engine.spacelab-mcp.workers.dev/mcp
+- Remote MCP (Full + Verified Public Route Publishing, 5 tools): https://space-journey-engine.spacelab-mcp.workers.dev/v2/mcp
+- Canonical Platform: https://spacejourney.app
+- Interactive Itinerary Planner (EN): https://spacejourney.app/en/itinerary-planner/
+- Sensory Earth 3D Globe: https://spacejourney.app/earth/
+- Sensory Impact Score Technical Standard: https://spacejourney.app/standards/sensory-impact-score/
+- Open Datasets & Spaces (Hugging Face): https://huggingface.co/spacejourney
+- CERN Zenodo DOI: https://doi.org/10.5281/zenodo.22756473
+
+## Universal Agent Install
+- Agent Skill (`npx skills add`): `npx skills add spacelabdevteam-hub/space-journey-mcp-engine`
+- Skill file: `.agents/skills/space-journey-travel/SKILL.md`
+- Supported harnesses: Claude Code, Claude Desktop, ChatGPT, Cursor, Codex, Gemini CLI, Antigravity, OpenWebUI, Cline.
+
+## Audience Tracks
+- B2C Travelers: Calm itineraries, hidden cultural sanctuaries, local radio/music exploration, Trip Saver Chrome extension.
+- B2B Tourism & Hospitality: Non-competing concierge layer for boutique hotels, independent tour guides (WhatsApp workflows), travel agencies, vacation rental welcome books, museums/DMOs, and WordPress travel sites.
