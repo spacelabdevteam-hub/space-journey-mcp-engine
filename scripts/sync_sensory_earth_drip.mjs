@@ -307,7 +307,7 @@ configs:
         path: data/train.jsonl
 ---
 
-> **No Python required — listen & embed in 10 seconds:** [Sensory Earth Live MCP Space](https://huggingface.co/spaces/spacejourney/sensory-earth-mcp) · [Launch 3D Globe (\`spacejourney.app/earth/\`)](https://spacejourney.app/earth/) · [Open MCP & Local Skill (\`space-journey-mcp-engine\`)](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine)
+> **No Python required — listen & embed in 10 seconds:** [Sensory Earth Live MCP Space](https://huggingface.co/spaces/spacejourney/sensory-earth-mcp) · [Launch 3D Globe (\`spacejourney.app/earth/\`)](https://spacejourney.app/earth/?utm_source=huggingface&utm_medium=dataset_card&utm_campaign=hf_earth_radios) · [Open MCP & Local Skill (\`space-journey-mcp-engine\`)](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine)
 
 # 📻 Space Journey — Sensory Earth World Radios Cultural Index
 
@@ -425,7 +425,7 @@ configs:
         path: data/train.jsonl
 ---
 
-> **No Python required — explore & embed in 10 seconds:** [Sensory Earth Live MCP Space](https://huggingface.co/spaces/spacejourney/sensory-earth-mcp) · [Launch 3D Globe (\`spacejourney.app/earth/\`)](https://spacejourney.app/earth/) · [Open MCP & Local Skill (\`space-journey-mcp-engine\`)](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine)
+> **No Python required — explore & embed in 10 seconds:** [Sensory Earth Live MCP Space](https://huggingface.co/spaces/spacejourney/sensory-earth-mcp) · [Launch 3D Globe (\`spacejourney.app/earth/\`)](https://spacejourney.app/earth/?utm_source=huggingface&utm_medium=dataset_card&utm_campaign=hf_earth_artists) · [Open MCP & Local Skill (\`space-journey-mcp-engine\`)](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine)
 
 # 🎵 Space Journey — Sensory Earth Local Artists Cultural Index
 
