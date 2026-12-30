@@ -1,22 +1,21 @@
 # Space Journey MCP Engine
 
-> Open standard and Model Context Protocol (MCP) server for contemplative travel planning, acoustic urban health (Sensory Impact Score, WHO 53 dB Lden), 227-country Sensory Earth soundscapes, and shareable public itineraries.
+> Vendor-neutral open standard, plain-text Agent Skill, and Model Context Protocol (MCP) server for contemplative mobility, acoustic urban health (Sensory Impact Score, WHO 53 dB Lden), 227-country Sensory Earth soundscapes, and shareable public routes.
 
-## Primary Endpoints
+## Local-First & Vendor-Neutral Execution (Zero Proprietary Lock-In)
+- Plain-text open skill specification: `.agents/skills/space-journey-travel/SKILL.md` (copy directly into any open-source or local agent workspace without external registries)
+- Offline/local Python `stdio` reference server: `python server.py` (works with Ollama, Mistral, Llama, OpenWebUI, OpenCode)
+- Optional npm convenience shortcut: `npx skills add spacelabdevteam-hub/space-journey-mcp-engine`
+
+## Primary Open Endpoints & Canonical Archives
 - Remote MCP (Read-Only, 4 tools): https://space-journey-engine.spacelab-mcp.workers.dev/mcp
 - Remote MCP (Full + Verified Public Route Publishing, 5 tools): https://space-journey-engine.spacelab-mcp.workers.dev/v2/mcp
 - Canonical Platform: https://spacejourney.app
 - Interactive Itinerary Planner (EN): https://spacejourney.app/en/itinerary-planner/
 - Sensory Earth 3D Globe: https://spacejourney.app/earth/
 - Sensory Impact Score Technical Standard: https://spacejourney.app/standards/sensory-impact-score/
+- CERN Zenodo Permanent DOI: https://doi.org/10.5281/zenodo.22756473
 - Open Datasets & Spaces (Hugging Face): https://huggingface.co/spacejourney
-- CERN Zenodo DOI: https://doi.org/10.5281/zenodo.22756473
 
-## Universal Agent Install
-- Agent Skill (`npx skills add`): `npx skills add spacelabdevteam-hub/space-journey-mcp-engine`
-- Skill file: `.agents/skills/space-journey-travel/SKILL.md`
-- Supported harnesses: Claude Code, Claude Desktop, ChatGPT, Cursor, Codex, Gemini CLI, Antigravity, OpenWebUI, Cline.
-
-## Audience Tracks
-- B2C Travelers: Calm itineraries, hidden cultural sanctuaries, local radio/music exploration, Trip Saver Chrome extension.
-- B2B Tourism & Hospitality: Non-competing concierge layer for boutique hotels, independent tour guides (WhatsApp workflows), travel agencies, vacation rental welcome books, museums/DMOs, and WordPress travel sites.
+## Civic & Independent Ecosystem Interoperability
+- Supports municipalities, museums, DMOs, academic heritage projects, independent local tour guides, small local stays, and citizens without proprietary OTA or AI vendor lock-in.
