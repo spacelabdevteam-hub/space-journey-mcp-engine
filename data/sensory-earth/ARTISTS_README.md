@@ -36,8 +36,8 @@ configs:
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural index of local artists, canonical musical families/subgenres (`genres.json` v3.0), and decades linked to **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories published:** `15 / 218` (automated daily alphabetical drip — 1 territory per UTC day with automatic catch-up + retrospective reconciliation)
-- **Entries indexed:** `93`
+- **Territories published:** `16 / 218` (automated daily alphabetical drip — 1 territory per UTC day with automatic catch-up + retrospective reconciliation)
+- **Entries indexed:** `100`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** `https://space-journey-engine.spacelab-mcp.workers.dev/mcp` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
 - **Related SIS Methodology DOI:** [CERN Zenodo `10.5281/zenodo.22756473`](https://doi.org/10.5281/zenodo.22756473) *(Rome SIS pilot study; dedicated Sensory Earth DOI pending)*
@@ -63,6 +63,7 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural
 | `AT` | Austria / Austria | 6 | Conchita Wurst, Franz Schubert, Kruder & Dorfmeister | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=AT&source=music) |
 | `AZ` | Azerbaijan / Azerbaiyán | 6 | Alim Qasimov & Fargana Qasimova, Aziza Mustafa Zadeh, Dihaj (Diana Hajiyeva) | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=AZ&source=music) |
 | `BS` | Bahamas / Bahamas | 5 | Baha Men, Bodine Victoria, Exuma (Tony McKay) | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=BS&source=music) |
+| `BD` | Bangladesh / Bangladés | 7 | Arnob (Shayan Chowdhury Arnob), Ayub Bachchu (LRB), Farida Parveen | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=BD&source=music) |
 
 ## 🔗 Connected Space Journey Open-Data Ecosystem
 

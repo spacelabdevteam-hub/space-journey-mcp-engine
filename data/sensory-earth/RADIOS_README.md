@@ -34,9 +34,9 @@ configs:
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural index of world radio stations curated for **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories scheduled to date:** `15 / 218` (automated daily alphabetical drip — 1 territory per UTC day with automatic catch-up + retrospective updates)
-- **Territories with stations:** 14. Coordinates are territory centroids, not transmitter locations.
-- **Radio stations indexed:** `103`
+- **Territories scheduled to date:** `16 / 218` (automated daily alphabetical drip — 1 territory per UTC day with automatic catch-up + retrospective updates)
+- **Territories with stations:** 15. Coordinates are territory centroids, not transmitter locations.
+- **Radio stations indexed:** `111`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** `https://space-journey-engine.spacelab-mcp.workers.dev/mcp` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
 - **Related SIS Methodology DOI:** [CERN Zenodo `10.5281/zenodo.22756473`](https://doi.org/10.5281/zenodo.22756473) *(Rome SIS pilot study; dedicated Sensory Earth DOI pending)*
@@ -61,6 +61,7 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural
 | `AT` | Austria / Austria | 8 | Arabella wien, FM4 \| ORF \| HQ, Ö1 \| ORF \| HQ | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AT&source=radio) |
 | `AZ` | Azerbaijan / Azerbaiyán | 8 | Araz fm 103.3, AutoLife Azerbaijan, AutoLife Radio Azerbaijan | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AZ&source=radio) |
 | `BS` | Bahamas / Bahamas | 8 | 103 The Beat, AW Freeport, Bahamianor Nuttin 92.5 FM | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=BS&source=radio) |
+| `BD` | Bangladesh / Bangladés | 8 | Dhaka FM, Dhaka FM 90.4, Jago FM 94.4 | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=BD&source=radio) |
 
 ## 🔗 Connected Space Journey Open-Data Ecosystem
 
