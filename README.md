@@ -168,7 +168,8 @@ Explore our Parquet datasets and interactive Spaces on Hugging Face (**11 datase
   author       = {Duque Romero, Daniel Adolfo and {Space Journey Research Lab}},
   title        = {{The Sensory Impact Score (SIS): An Open Acoustic, Photic, and Crowd-Density Benchmark for Contemplative Urban Mobility}},
   year         = 2026,
-  publisher    = {Zenodo / CERN},\n  version      = {3.0.0},
+  publisher    = {Zenodo / CERN},
+  version      = {3.0.0},
   doi          = {10.5281/zenodo.22756473},
   url          = {https://doi.org/10.5281/zenodo.22756473}
 }
@@ -197,4 +198,4 @@ M8ven assesses code, execution and adoption independently. Passing this suite is
 - **Live Gradio 5 Native MCP Space:** [spacejourney/sensory-earth-mcp](https://huggingface.co/spaces/spacejourney/sensory-earth-mcp)
 - **Community & Show-and-Tell:** [GitHub Discussions](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine/discussions)
 - **Official Hugging Face Collection (14 Assets):** [Open Acoustic Telemetry & Contemplative AI Standards](https://huggingface.co/collections/spacejourney/open-acoustic-telemetry-and-contemplative-ai-standards-6af1e2d1b0f697cba8c107c4)
-- **Companion Repos:** [sensory-impact-score-datasets (v2.0.0)](https://github.com/spacelabdevteam-hub/sensory-impact-score-datasets) · [cultural-grounding-benchmark (v0.1.0)](https://github.com/spacelabdevteam-hub/cultural-grounding-benchmark) · [editorial-travel-guides](https://github.com/spacelabdevteam-hub/editorial-travel-guides)
+- **Companion Repos:** [sensory-impact-score-datasets (v2.0.0)](https://github.com/spacelabdevteam-hub/sensory-impact-score-datasets) · [cultural-grounding-benchmark (v0.1.0)](https://github.com/spacelabdevteam-hub/cultural-grounding-benchmark) · [editorial-travel-guides](https://github.com/spacelabdevteam-hub/editorial-travel-guides) · [social-seo-agent-skill](https://github.com/spacelabdevteam-hub/social-seo-agent-skill)
