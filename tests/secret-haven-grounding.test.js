@@ -103,6 +103,7 @@ describe('P0 Grounding: Verified positive matches & trilingual parity', () => {
     const rec = res.secret_haven_recommendation;
     assert.match(rec.haven_id, /^ROM-\d+$/);
     assert.equal(rec.city_id, 'roma');
+    assert.doesNotMatch(rec.name, /colosseum|coliseo|colosseo/i, 'Must not recommend the same crowded spot the traveler wants to escape');
     assert.ok(rec.guide_url.startsWith('https://spacejourney.app/en/'));
     assert.equal(rec.acoustic_reference.who_certification_claimed, false);
     assert.equal(rec.acoustic_reference.unit, 'dB');

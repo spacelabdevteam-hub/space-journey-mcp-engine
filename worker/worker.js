@@ -3154,24 +3154,26 @@ function rankCatalogHavens(items, spot, preference) {
     .split(" ")
     .filter((t) => t.length >= 4 && !["near", "cerca", "perto", "zona", "area", "parque", "park", "plaza", "square", "centro"].includes(t));
 
-  return items
-    .map((item) => {
-      const searchable = normalizeGeoToken([
-        item.titles?.es, item.titles?.en, item.titles?.pt,
-        item.links?.es, item.links?.en, item.links?.pt,
-        item.timeMode
-      ].filter(Boolean).join(" "));
-      let score = 0;
-      if (spotTokens.length > 0 && spotTokens.some((tok) => searchable.includes(tok))) {
-        score += 4;
-      }
-      if (activePrefTerms.length > 0 && activePrefTerms.some((term) => searchable.includes(term))) {
-        score += 3;
-      }
-      const db = typeof item.verifiedDb === "number" ? item.verifiedDb : 99;
-      const sis = typeof item.sisScore === "number" ? item.sisScore : 0;
-      return { item, score, db, sis };
-    })
+  const scored = items.map((item) => {
+    const titleAndLink = normalizeGeoToken([
+      item.titles?.es, item.titles?.en, item.titles?.pt,
+      item.links?.es, item.links?.en, item.links?.pt
+    ].filter(Boolean).join(" "));
+    const searchable = `${titleAndLink} ${normalizeGeoToken(item.timeMode)}`.trim();
+    const isSameCrowdedSpot = spotTokens.length > 0 && spotTokens.some((tok) => titleAndLink.includes(tok));
+    let score = 0;
+    if (activePrefTerms.length > 0 && activePrefTerms.some((term) => searchable.includes(term))) {
+      score += 3;
+    }
+    const db = typeof item.verifiedDb === "number" ? item.verifiedDb : 99;
+    const sis = typeof item.sisScore === "number" ? item.sisScore : 0;
+    return { item, score, db, sis, isSameCrowdedSpot };
+  });
+
+  const nonCrowded = scored.filter((entry) => !entry.isSameCrowdedSpot);
+  const candidates = nonCrowded.length > 0 ? nonCrowded : scored;
+
+  return candidates
     .sort((a, b) => {
       if (b.score !== a.score) return b.score - a.score;
       if (a.db !== b.db) return a.db - b.db;
