@@ -1,0 +1,133 @@
+{
+  "suite": "space-journey-mcp-engine-reproducible-eval",
+  "version": "1.0.0",
+  "companion_llm_benchmark": "https://github.com/spacelabdevteam-hub/cultural-grounding-benchmark",
+  "cases": [
+    {
+      "id": "kairos-01-es-bog-mad",
+      "dimension": "kairos_iata_routing",
+      "tool": "plan_contemplative_journey",
+      "args": {"city": "Madrid", "origin_city": "Bogota", "days": 3, "locale": "es"},
+      "expect": {"origin_iata": "BOG", "dest_iata": "MAD", "min_hours": 8.0, "max_hours": 12.5}
+    },
+    {
+      "id": "kairos-02-en-jfk-fco",
+      "dimension": "kairos_iata_routing",
+      "tool": "plan_contemplative_journey",
+      "args": {"city": "Rome", "origin_city": "New York", "days": 3, "locale": "en"},
+      "expect": {"origin_iata": "JFK", "dest_iata": "FCO", "min_hours": 7.0, "max_hours": 11.0}
+    },
+    {
+      "id": "kairos-03-pt-gru-cdg",
+      "dimension": "kairos_iata_routing",
+      "tool": "plan_contemplative_journey",
+      "args": {"city": "Paris", "origin_city": "Sao Paulo", "days": 4, "locale": "pt"},
+      "expect": {"origin_iata": "GRU", "dest_iata": "CDG", "min_hours": 9.5, "max_hours": 13.5}
+    },
+    {
+      "id": "kairos-04-en-lhr-mex",
+      "dimension": "kairos_iata_routing",
+      "tool": "plan_contemplative_journey",
+      "args": {"city": "Mexico City", "origin_city": "London", "days": 3, "locale": "en"},
+      "expect": {"origin_iata": "LHR", "dest_iata": "MEX", "min_hours": 9.0, "max_hours": 13.5}
+    },
+    {
+      "id": "kairos-05-es-mia-lhr",
+      "dimension": "kairos_iata_routing",
+      "tool": "plan_contemplative_journey",
+      "args": {"city": "London", "origin_city": "Miami", "days": 2, "locale": "es"},
+      "expect": {"origin_iata": "MIA", "dest_iata": "LHR", "min_hours": 7.0, "max_hours": 11.0}
+    },
+    {
+      "id": "kairos-06-query-parser",
+      "dimension": "kairos_iata_routing",
+      "tool": "parse_kairos_query",
+      "args": {"raw_query": "Flights from New York to Rome"},
+      "expect": {"dest_contains": "rome", "origin_contains": "new york"}
+    },
+    {
+      "id": "who-01-rome-colosseum",
+      "dimension": "who_acoustic_sanctuary",
+      "tool": "discover_secret_haven",
+      "args": {"city": "Rome", "area_or_landmark": "Colosseum", "locale": "en"},
+      "expect": {"max_db": 65, "min_results": 1}
+    },
+    {
+      "id": "who-02-paris-eiffel",
+      "dimension": "who_acoustic_sanctuary",
+      "tool": "discover_secret_haven",
+      "args": {"city": "Paris", "area_or_landmark": "Eiffel Tower", "locale": "es"},
+      "expect": {"max_db": 65, "min_results": 1}
+    },
+    {
+      "id": "who-03-london-bridge",
+      "dimension": "who_acoustic_sanctuary",
+      "tool": "discover_secret_haven",
+      "args": {"city": "London", "area_or_landmark": "London Bridge", "locale": "en"},
+      "expect": {"max_db": 65, "min_results": 1}
+    },
+    {
+      "id": "who-04-cdmx-zocalo",
+      "dimension": "who_acoustic_sanctuary",
+      "tool": "discover_secret_haven",
+      "args": {"city": "CDMX", "area_or_landmark": "Zocalo", "locale": "es"},
+      "expect": {"max_db": 65, "min_results": 1}
+    },
+    {
+      "id": "who-05-nyc-times-square",
+      "dimension": "who_acoustic_sanctuary",
+      "tool": "discover_secret_haven",
+      "args": {"city": "New York", "area_or_landmark": "Times Square", "locale": "en"},
+      "expect": {"max_db": 65, "min_results": 1}
+    },
+    {
+      "id": "offline-01-rome-plan",
+      "dimension": "air_gapped_offline",
+      "tool": "plan_contemplative_journey",
+      "args": {"city": "Rome", "days": 3, "locale": "en"},
+      "expect": {"must_contain_keys": ["itinerary", "rome"], "zero_network": true}
+    },
+    {
+      "id": "offline-02-miami-plan",
+      "dimension": "air_gapped_offline",
+      "tool": "plan_contemplative_journey",
+      "args": {"city": "Miami", "days": 2, "locale": "es"},
+      "expect": {"must_contain_keys": ["itinerary", "miami"], "zero_network": true}
+    },
+    {
+      "id": "offline-03-earth-jp",
+      "dimension": "air_gapped_offline",
+      "tool": "explore_sensory_earth",
+      "args": {"country_or_city": "Kyoto", "locale": "en"},
+      "expect": {"must_contain_text": "spacejourney.app/earth", "zero_network": true}
+    },
+    {
+      "id": "offline-04-earth-co",
+      "dimension": "air_gapped_offline",
+      "tool": "explore_sensory_earth",
+      "args": {"country_or_city": "Colombia", "locale": "es"},
+      "expect": {"must_contain_text": "spacejourney.app/earth", "zero_network": true}
+    },
+    {
+      "id": "universal-01-kyoto",
+      "dimension": "universal_city_resilience",
+      "tool": "plan_contemplative_journey",
+      "args": {"city": "Kyoto", "days": 3, "locale": "en"},
+      "expect": {"must_contain_text": "Kyoto", "zero_network": true}
+    },
+    {
+      "id": "universal-02-lisbon",
+      "dimension": "universal_city_resilience",
+      "tool": "plan_contemplative_journey",
+      "args": {"city": "Lisbon", "days": 2, "locale": "pt"},
+      "expect": {"must_contain_text": "Lisbon", "zero_network": true}
+    },
+    {
+      "id": "universal-03-barcelona",
+      "dimension": "universal_city_resilience",
+      "tool": "plan_contemplative_journey",
+      "args": {"city": "Barcelona", "days": 3, "locale": "es"},
+      "expect": {"must_contain_text": "Barcelona", "zero_network": true}
+    }
+  ]
+}
