@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "staging_fixture_only": true,
+  "published_in_public_catalog": false,
+  "published_in_huggingface": false,
+  "verified_date": "2026-12-31",
+  "city_id": "bogota",
+  "city_name": "Bogotá",
+  "city_aliases": ["bogota", "bogotá", "bog", "bogota d.c.", "bogotá d.c."],
+  "scope_note": "Isolated staging fixtures for P0 grounding evaluation only. Not part of CURATED_CATALOG, not a hotel inventory, and not published to Hugging Face.",
+  "reference_datasets_pending_audit": [
+    {
+      "name": "Mapas de ruido ambiental de Bogotá",
+      "organization": "Observatorio Ambiental de Bogotá (SDA)",
+      "url": "https://oab.ambientebogota.gov.co/mapas-de-ruido-ambiental-de-bogota/",
+      "note": "Historical noise maps only; preserve measurement period and spatial resolution before any production use."
+    },
+    {
+      "name": "Parques IDRD",
+      "organization": "Datos Abiertos Bogotá / IDRD",
+      "url": "https://datosabiertos.bogota.gov.co/en/dataset/parques-idrd",
+      "note": "Official park geometries; verify resource license and publication date before ingestion."
+    }
+  ],
+  "records": [
+    {
+      "id": "STG-BOG-VIRREY",
+      "name": "Parque El Virrey",
+      "zone": "El Virrey / Chapinero",
+      "aliases": ["virrey", "parque el virrey", "parque del virrey", "el virrey"],
+      "verified_date": "2026-12-31",
+      "primary_source": {
+        "organization": "Visit Bogotá / IDT",
+        "url": "https://visitbogota.co/es/que-hacer-en-bogota/naturaleza/parque-el-virrey"
+      },
+      "verified_facts": [
+        {
+          "claim": "Corredor verde con senderos, ciclorruta y áreas de recreación; entrada libre.",
+          "source_url": "https://visitbogota.co/es/que-hacer-en-bogota/naturaleza/parque-el-virrey"
+        },
+        {
+          "claim": "Horario recomendado 06:00–18:00 por criterio de seguridad (no constituye medición de baja afluencia).",
+          "source_url": "https://visitbogota.co/es/que-hacer-en-bogota/naturaleza/parque-el-virrey"
+        }
+      ],
+      "candidate_hotel": {
+        "name": "Cité Hotel",
+        "source_url": "https://www.citehotel.com/",
+        "operator_stated_claim": "El operador indica ubicación junto al Parque El Virrey.",
+        "distance_verified": false,
+        "walking_time_verified": false,
+        "caveat": "No se ha medido tiempo peatonal puerta a puerta hacia una entrada específica del parque; no hay puntuación de tranquilidad de habitación ni saturación en tiempo real."
+      }
+    },
+    {
+      "id": "STG-BOG-SIMON-BOLIVAR",
+      "name": "Parque Simón Bolívar",
+      "zone": "Salitre / Parque Metropolitano Simón Bolívar",
+      "aliases": ["simon bolivar", "simón bolívar", "parque simon bolivar", "parque simón bolívar", "salitre"],
+      "verified_date": "2026-12-31",
+      "primary_source": {
+        "organization": "IDRD",
+        "url": "https://www.idrd.gov.co/parques-y-escenarios/parque-simon-bolivar"
+      },
+      "verified_facts": [
+        {
+          "claim": "Pista de trote de 3.160 m, ciclovía exterior y rutas internas.",
+          "source_url": "https://www.idrd.gov.co/parques-y-escenarios/parque-simon-bolivar"
+        },
+        {
+          "claim": "Acceso de 05:00 a 18:00 con siete puertas listadas.",
+          "source_url": "https://www.idrd.gov.co/parques-y-escenarios/parque-simon-bolivar"
+        }
+      ],
+      "candidate_hotel": {
+        "name": "DoubleTree by Hilton Bogotá Salitre AR",
+        "source_url": "https://www.hilton.com/es/hotels/bogdtdt-doubletree-bogota-salitre-ar/",
+        "operator_stated_claim": "El operador declara 2 km al parque (método de medición no indicado).",
+        "distance_verified": false,
+        "walking_time_verified": false,
+        "caveat": "La distancia declarada por el operador no equivale a una ruta peatonal puerta a puerta verificada; traslado y accesos pendientes de validación."
+      }
+    }
+  ]
+}
