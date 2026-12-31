@@ -30,13 +30,15 @@ configs:
         path: data/train.jsonl
 ---
 
+> **No Python required — listen & embed in 10 seconds:** [Sensory Earth Live MCP Space](https://huggingface.co/spaces/spacejourney/sensory-earth-mcp) · [Launch 3D Globe (`spacejourney.app/earth/`)](https://spacejourney.app/earth/?utm_source=huggingface&utm_medium=dataset_card&utm_campaign=hf_earth_radios) · [Open MCP & Local Skill (`space-journey-mcp-engine`)](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine)
+
 # 📻 Space Journey — Sensory Earth World Radios Cultural Index
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural index of world radio stations curated for **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories scheduled to date:** `16 / 218` (automated daily alphabetical drip — 1 territory per UTC day with automatic catch-up + retrospective updates)
-- **Territories with stations:** 15. Coordinates are territory centroids, not transmitter locations.
-- **Radio stations indexed:** `111`
+- **Territories scheduled to date:** `17 / 218` (automated daily alphabetical drip — 1 territory per UTC day with automatic catch-up + retrospective updates)
+- **Territories with stations:** 16. Coordinates are territory centroids, not transmitter locations.
+- **Radio stations indexed:** `119`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** `https://space-journey-engine.spacelab-mcp.workers.dev/mcp` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
 - **Related SIS Methodology DOI:** [CERN Zenodo `10.5281/zenodo.22756473`](https://doi.org/10.5281/zenodo.22756473) *(Rome SIS pilot study; dedicated Sensory Earth DOI pending)*
@@ -62,6 +64,7 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural
 | `AZ` | Azerbaijan / Azerbaiyán | 8 | Araz fm 103.3, AutoLife Azerbaijan, AutoLife Radio Azerbaijan | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=AZ&source=radio) |
 | `BS` | Bahamas / Bahamas | 8 | 103 The Beat, AW Freeport, Bahamianor Nuttin 92.5 FM | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=BS&source=radio) |
 | `BD` | Bangladesh / Bangladés | 8 | Dhaka FM, Dhaka FM 90.4, Jago FM 94.4 | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=BD&source=radio) |
+| `BB` | Barbados / Barbados | 8 | 98.1 The One, CBC 94.7 FM, HOTT 95.3FM | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=BB&source=radio) |
 
 ## 🔗 Connected Space Journey Open-Data Ecosystem
 

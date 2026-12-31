@@ -32,12 +32,14 @@ configs:
         path: data/train.jsonl
 ---
 
+> **No Python required — explore & embed in 10 seconds:** [Sensory Earth Live MCP Space](https://huggingface.co/spaces/spacejourney/sensory-earth-mcp) · [Launch 3D Globe (`spacejourney.app/earth/`)](https://spacejourney.app/earth/?utm_source=huggingface&utm_medium=dataset_card&utm_campaign=hf_earth_artists) · [Open MCP & Local Skill (`space-journey-mcp-engine`)](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine)
+
 # 🎵 Space Journey — Sensory Earth Local Artists Cultural Index
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural index of local artists, canonical musical families/subgenres (`genres.json` v3.0), and decades linked to **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories published:** `16 / 218` (automated daily alphabetical drip — 1 territory per UTC day with automatic catch-up + retrospective reconciliation)
-- **Entries indexed:** `100`
+- **Territories published:** `17 / 218` (automated daily alphabetical drip — 1 territory per UTC day with automatic catch-up + retrospective reconciliation)
+- **Entries indexed:** `105`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** `https://space-journey-engine.spacelab-mcp.workers.dev/mcp` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
 - **Related SIS Methodology DOI:** [CERN Zenodo `10.5281/zenodo.22756473`](https://doi.org/10.5281/zenodo.22756473) *(Rome SIS pilot study; dedicated Sensory Earth DOI pending)*
@@ -64,6 +66,7 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural
 | `AZ` | Azerbaijan / Azerbaiyán | 6 | Alim Qasimov & Fargana Qasimova, Aziza Mustafa Zadeh, Dihaj (Diana Hajiyeva) | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=AZ&source=music) |
 | `BS` | Bahamas / Bahamas | 5 | Baha Men, Bodine Victoria, Exuma (Tony McKay) | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=BS&source=music) |
 | `BD` | Bangladesh / Bangladés | 7 | Arnob (Shayan Chowdhury Arnob), Ayub Bachchu (LRB), Farida Parveen | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=BD&source=music) |
+| `BB` | Barbados / Barbados | 5 | Alison Hinds, Arturo Tappin, Mighty Gabby (Anthony Carter) | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=BB&source=music) |
 
 ## 🔗 Connected Space Journey Open-Data Ecosystem
 
