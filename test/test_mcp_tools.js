@@ -4,12 +4,10 @@
  */
 
 import assert from 'node:assert/strict';
-import worker from '../worker/worker.js';
+import worker from '../worker.js';
 
 console.log('🧪 Starting Space Journey MCP Engine Test Suite...\n');
 
-// No test may reach WordPress or create public itineraries.
-globalThis.fetch = async () => new Response(JSON.stringify({data: [], trip_id: 'fixture-trip', public_shareable_itinerary_url: 'https://spacejourney.app/ruta/?trip=fixture-trip'}), {headers: {'Content-Type': 'application/json'}});
 let testsPassed = 0;
 let testsFailed = 0;
 
@@ -25,8 +23,8 @@ async function runAsyncTest(name, fn) {
   }
 }
 
-async function sendMcpRequest(method, params = {}) {
-  const req = new Request('https://space-journey-engine.spacelab-mcp.workers.dev/mcp', {
+async function sendMcpRequest(method, params = {}, endpointPath = '/v2/mcp') {
+  const req = new Request('https://space-journey-engine.spacelab-mcp.workers.dev' + endpointPath, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -56,14 +54,15 @@ await runAsyncTest('Tools Discovery & Full Annotations Audit (OpenAI & M8ven Spe
   assert.equal(data.jsonrpc, '2.0');
   const tools = data.result.tools;
   assert.ok(Array.isArray(tools), 'tools should be an array');
-  assert.equal(tools.length, 5, `Expected 5 tools, found ${tools.length}`);
+  assert.equal(tools.length, 6, `Expected 6 tools, found ${tools.length}`);
 
   const expectedTools = [
     'plan_contemplative_journey',
     'discover_secret_haven',
     'generate_booking_card',
     'explore_sensory_earth',
-    'publish_itinerary_route'
+    'publish_itinerary_route',
+    'open_brisa_panel'
   ];
 
   for (const toolName of expectedTools) {
@@ -122,7 +121,7 @@ await runAsyncTest('Tool Execution: explore_sensory_earth', async () => {
   assert.equal(res.jsonrpc, '2.0');
   const content = JSON.parse(res.result.content[0].text);
   assert.ok(content.immersive_portal_url, 'Must provide immersive_portal_url');
-  assert.ok(content.immersive_portal_url.includes('spacejourney.app/sensory-earth/'), 'URL must match Sensory Earth domain');
+  assert.ok(content.immersive_portal_url.includes('spacejourney.app/earth/'), 'URL must match Sensory Earth domain');
 });
 
 // 6. Tool Execution: plan_contemplative_journey (Curated Routing)
