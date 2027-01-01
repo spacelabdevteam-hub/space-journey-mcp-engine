@@ -8,6 +8,7 @@
  * Zero external dependencies (Node.js 22+).
  */
 
+import {curate,curationCard} from './artist_curation.mjs';
 import {catchUp,eligibleRadio} from './sensory_schedule.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -439,6 +440,7 @@ Open, 7-language (\`es\`, \`en\`, \`pt\`, \`de\`, \`tr\`, \`it\`, \`zh\`), geosp
 - **Asymmetric Open Commons:** Raw third-party media IDs and external streaming links are intentionally excluded.
 - **Cultural Preservation & Human Rights Commitment:** In territories facing restrictions on artistic freedom, gender equality, or minority heritage (including Afghanistan), Space Journey intentionally prioritizes and preserves women's voices, endangered folk traditions, and exiled musicians as living cultural memory.
 
+${curationCard(allArtists)}
 ## 🌍 Indexed Territories & Highlighted Local Artists
 
 | ISO | Territory (EN / ES) | Entries | Highlighted Local Artists | Sensory Earth 3D |
@@ -561,7 +563,7 @@ async function main() {
   const heritageSeed = fs.existsSync(HERITAGE_SEED_PATH)
     ? JSON.parse(fs.readFileSync(HERITAGE_SEED_PATH, 'utf8'))
     : { artists: [] };
-  const allArtists = collectArtistsForCountries(publishedSet, centroids, iconicData, contemporaryData, organicData, heritageSeed);
+  const allArtists = collectArtistsForCountries(publishedSet, centroids, iconicData, contemporaryData, organicData, heritageSeed).map(curate);
 
   fs.writeFileSync(RADIOS_JSONL, allRadios.map((r) => JSON.stringify(r)).join('\n') + (allRadios.length ? '\n' : ''), 'utf8');
   fs.writeFileSync(ARTISTS_JSONL, allArtists.map((a) => JSON.stringify(a)).join('\n') + (allArtists.length ? '\n' : ''), 'utf8');

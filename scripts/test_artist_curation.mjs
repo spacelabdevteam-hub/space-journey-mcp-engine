@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {curate,curationCard} from './artist_curation.mjs';
+import {readFileSync,writeFileSync} from 'node:fs';
+const file='data/sensory-earth/local_artists.jsonl',card='data/sensory-earth/ARTISTS_README.md';
+const rows=readFileSync(file,'utf8').trim().split(/\r?\n/).map(JSON.parse);
+const next=rows.map(curate);
+assert.equal(new Set(next.map(x=>x.record_id)).size,rows.length);
+assert.deepEqual(next.map(curate),next);
+for(const type of ['career','origin','work','diaspora'])assert(next.some(r=>r.curation_category===type));
+const work=next.find(r=>r.curation_category==='work');
+for(const obj of [{...work,featured_work:'Otra obra'},{...work,country_iso:'XX'}])assert.equal(curate(obj).curation_status,'pending');
+assert(next.every(r=>r.curation_status==='pending'?!r.curation_source&&r.curation_category===null:r.curation_source.startsWith('https://')));
+if(process.argv.includes('--backfill')){
+ const marker='## 🌍 Indexed Territories & Highlighted Local Artists';
+ let doc=readFileSync(card,'utf8').replace(/## Cultural connections ·[^]*?(?=## 🌍 Indexed Territories)/,'');
+ assert(doc.includes(marker));
+ writeFileSync(card,doc.replace(marker,curationCard(next)+'\n'+marker));
+ writeFileSync(file,next.map(x=>JSON.stringify(x)).join('\n')+'\n');
+}else assert.deepEqual(rows,next);
+console.log(rows.length,Object.fromEntries(['origin','career','diaspora','work',null].map(k=>[k,next.filter(x=>x.curation_category===k).length])));
