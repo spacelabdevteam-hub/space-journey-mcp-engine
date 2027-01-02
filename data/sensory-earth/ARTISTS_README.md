@@ -50,12 +50,12 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural
 
 | Code | English | Español | Português | Rows |
 |---|---|---|---|---:|
-| origin | Born or formed locally, or documented origin | Nacimiento, formación u origen local | Nascimento, formação ou origem local | 57 |
-| diaspora | Documented family or migration ties | Diáspora documentada | Diáspora documentada | 3 |
-| career | Local artistic career | Trayectoria local | Trajetória local | 1 |
+| origin | Born or formed locally, or documented origin | Nacimiento, formación u origen local | Nascimento, formação ou origem local | 84 |
+| diaspora | Documented family or migration ties | Diáspora documentada | Diáspora documentada | 5 |
+| career | Local artistic career | Trayectoria local | Trajetória local | 17 |
 | work | Place-inspired work | Obra inspirada en el lugar | Obra inspirada no lugar | 4 |
 
-Pending review · Pendientes de revisión · Em revisão — 45 rows.
+Pending review · Pendientes de revisión · Em revisão — 0 rows.
 
 Filter by curation_status (documented or pending) and curation_category. The country_iso field identifies the curated destination. It does not establish nationality. Each documented association has a curation_source URL and a curation_scope of artist or work. Work links apply only to the named work. A single primary category is recorded per row. Counts refer to records, not unique people.
 
