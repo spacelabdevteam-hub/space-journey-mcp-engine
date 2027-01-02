@@ -36,9 +36,9 @@ configs:
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural index of world radio stations curated for **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories scheduled to date:** `18 / 218` (automated daily alphabetical drip — 1 territory per UTC day with automatic catch-up + retrospective updates)
-- **Territories with stations:** 17. Coordinates are territory centroids, not transmitter locations.
-- **Radio stations indexed:** `127`
+- **Territories scheduled to date:** `19 / 218` (automated daily alphabetical drip — 1 territory per UTC day with automatic catch-up + retrospective updates)
+- **Territories with stations:** 18. Coordinates are territory centroids, not transmitter locations.
+- **Radio stations indexed:** `135`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** `https://space-journey-engine.spacelab-mcp.workers.dev/mcp` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
 - **Related SIS Methodology DOI:** [CERN Zenodo `10.5281/zenodo.22756473`](https://doi.org/10.5281/zenodo.22756473) *(Rome SIS pilot study; dedicated Sensory Earth DOI pending)*
@@ -66,6 +66,7 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural
 | `BD` | Bangladesh / Bangladés | 8 | Dhaka FM, Dhaka FM 90.4, Jago FM 94.4 | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=BD&source=radio) |
 | `BB` | Barbados / Barbados | 8 | 98.1 The One, CBC 94.7 FM, HOTT 95.3FM | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=BB&source=radio) |
 | `BY` | Belarus / Bielorrusia | 8 | Народное Радио, Новое радио - Fresh, Новое радио - MegaMix | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=BY&source=radio) |
+| `BE` | Belgium / Bélgica | 8 | JOE BE, Nostalgie Vlaanderen, Qmusic | [Listen on Sensory Earth](https://spacejourney.app/earth/?country=BE&source=radio) |
 
 ## 🔗 Connected Space Journey Open-Data Ecosystem
 

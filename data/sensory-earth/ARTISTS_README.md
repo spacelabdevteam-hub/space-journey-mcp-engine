@@ -38,8 +38,8 @@ configs:
 
 Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural index of local artists, canonical musical families/subgenres (`genres.json` v3.0), and decades linked to **[Space Journey Sensory Earth 3D](https://spacejourney.app/earth/)**.
 
-- **Territories published:** `18 / 218` (automated daily alphabetical drip — 1 territory per UTC day with automatic catch-up + retrospective reconciliation)
-- **Entries indexed:** `110`
+- **Territories published:** `19 / 218` (automated daily alphabetical drip — 1 territory per UTC day with automatic catch-up + retrospective reconciliation)
+- **Entries indexed:** `116`
 - **Canonical Portal:** [https://spacejourney.app/earth/](https://spacejourney.app/earth/)
 - **Open MCP Server:** `https://space-journey-engine.spacelab-mcp.workers.dev/mcp` ([GitHub Repository](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine))
 - **Related SIS Methodology DOI:** [CERN Zenodo `10.5281/zenodo.22756473`](https://doi.org/10.5281/zenodo.22756473) *(Rome SIS pilot study; dedicated Sensory Earth DOI pending)*
@@ -50,12 +50,12 @@ Open, 7-language (`es`, `en`, `pt`, `de`, `tr`, `it`, `zh`), geospatial cultural
 
 | Code | English | Español | Português | Rows |
 |---|---|---|---|---:|
-| origin | Born or formed locally, or documented origin | Nacimiento, formación u origen local | Nascimento, formação ou origem local | 84 |
+| origin | Born or formed locally, or documented origin | Nacimiento, formación u origen local | Nascimento, formação ou origem local | 89 |
 | diaspora | Documented family or migration ties | Diáspora documentada | Diáspora documentada | 5 |
 | career | Local artistic career | Trayectoria local | Trajetória local | 17 |
 | work | Place-inspired work | Obra inspirada en el lugar | Obra inspirada no lugar | 4 |
 
-Pending review · Pendientes de revisión · Em revisão — 0 rows.
+Pending review · Pendientes de revisión · Em revisão — 1 rows.
 
 Filter by curation_status (documented or pending) and curation_category. The country_iso field identifies the curated destination. It does not establish nationality. Each documented association has a curation_source URL and a curation_scope of artist or work. Work links apply only to the named work. A single primary category is recorded per row. Counts refer to records, not unique people.
 
@@ -87,6 +87,7 @@ The daily export revisits previously released records. Exact territory and artis
 | `BD` | Bangladesh / Bangladés | 7 | Arnob (Shayan Chowdhury Arnob), Ayub Bachchu (LRB), Farida Parveen | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=BD&source=music) |
 | `BB` | Barbados / Barbados | 5 | Alison Hinds, Arturo Tappin, Mighty Gabby (Anthony Carter) | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=BB&source=music) |
 | `BY` | Belarus / Bielorrusia | 5 | Ethno-Trio Troitsa, Molchat Doma, Naviband | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=BY&source=music) |
+| `BE` | Belgium / Bélgica | 6 | Angèle, Dennis Cartier, Jacques Brel | [Explore Music on Sensory Earth](https://spacejourney.app/earth/?country=BE&source=music) |
 
 ## 🔗 Connected Space Journey Open-Data Ecosystem
 
